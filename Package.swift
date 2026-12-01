@@ -3,9 +3,16 @@ import PackageDescription
 
 let package = Package(
     name: "Violetto",
-    products: [.library(name: "ViolettoTokenizer", targets: ["ViolettoTokenizer"])],
+    platforms: [.macOS("15.0")],
+    products: [
+        .library(name: "ViolettoTokenizer", targets: ["ViolettoTokenizer"]),
+        .library(name: "ViolettoCoreML", targets: ["ViolettoCoreML"]),
+        .executable(name: "violetto", targets: ["ViolettoCLI"]),
+    ],
     targets: [
         .target(name: "ViolettoTokenizer"),
+        .target(name: "ViolettoCoreML", dependencies: ["ViolettoTokenizer"]),
+        .executableTarget(name: "ViolettoCLI", dependencies: ["ViolettoCoreML"]),
         .testTarget(
             name: "ViolettoTokenizerTests",
             dependencies: ["ViolettoTokenizer"],
