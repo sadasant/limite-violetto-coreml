@@ -1,0 +1,20 @@
+{
+  "before_attention_02.k": {
+    "unequal_stage_entries": 1,
+    "valid_scores": 151667,
+    "max_abs": 0.1357746124267578,
+    "above_0_04": 390,
+    "expected_top1": 151665,
+    "actual_top1": 151665,
+    "actual_score_sha256": "6b6bad8e838665f1c0f224f61aa9b3661ee76a8b4fed2f015462ebb38d34cb17"
+  },
+  "before_attention_03.q": {
+    "unequal_stage_entries": 1,
+    "valid_scores": 151667,
+    "max_abs": 0.16933584213256836,
+    "above_0_04": 1182,
+    "expected_top1": 151665,
+    "actual_top1": 151665,
+    "actual_score_sha256": "fdfda80ea1f6c1a552c3c4c174ba0f562ee88c9789cd0d2df7961941f5b46d41"
+  }
+}

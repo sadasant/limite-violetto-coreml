@@ -1,0 +1,313 @@
+{
+  "reference": {
+    "prompt": [
+      {
+        "role": "user",
+        "content": "Compute 17 * 23."
+      }
+    ],
+    "prefill_ids": [
+      151643,
+      151644,
+      8948,
+      198,
+      2610,
+      525,
+      264,
+      10950,
+      17847,
+      624,
+      5501,
+      2874,
+      3019,
+      553,
+      3019,
+      11,
+      323,
+      2182,
+      697,
+      1590,
+      4226,
+      2878,
+      1124,
+      79075,
+      46391,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      46254,
+      220,
+      16,
+      22,
+      353,
+      220,
+      17,
+      18,
+      13,
+      151645,
+      198,
+      151644,
+      77091,
+      198
+    ],
+    "decode_id": 151665,
+    "upstream_score_sha256": {
+      "prefill": "01968f19db3ab921cade34c3f895bf07a33da14c0153a588de76cd4abde60242",
+      "decode": "1545f8da1bde4aa52f20f2a4f7fe3b24c85df4d94a95d1e256e70e319059de9f"
+    },
+    "torch": "2.11.0",
+    "torch_revision": "70d99e998b4955e0049d13a98d77ae1b14db1f45",
+    "transformers": "5.6.2",
+    "python": "3.12.9",
+    "platform": "macOS-26.3.1-arm64-arm-64bit",
+    "torch_threads": 4,
+    "snapshot_revision": "190ee8d9c6777b7c5f8e7592cc00caf495a90ca7"
+  },
+  "compute_units": "cpuOnly",
+  "scope": "isolated; every input from pinned upstream, not from the previous Core ML component",
+  "rows": {
+    "before_attention_24": {
+      "prefill": {
+        "q": {
+          "elements": 56320,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "faa0c0fbe395ba69bca2c894a078b15e5cc83be3102330ba993ec674c4709d67",
+          "actual_sha256": "faa0c0fbe395ba69bca2c894a078b15e5cc83be3102330ba993ec674c4709d67",
+          "pass": true
+        },
+        "k": {
+          "elements": 11264,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "657c53866f481c4d696765c6fb15ea897901b6a24cb894015273873efd2e35f6",
+          "actual_sha256": "657c53866f481c4d696765c6fb15ea897901b6a24cb894015273873efd2e35f6",
+          "pass": true
+        },
+        "v": {
+          "elements": 11264,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "b89934124229f52e906ff9ebedac2af8a8bd2004598a17b46246ce76b156b9f8",
+          "actual_sha256": "b89934124229f52e906ff9ebedac2af8a8bd2004598a17b46246ce76b156b9f8",
+          "pass": true
+        },
+        "attn_input": {
+          "elements": 56320,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "df4995483043b8795da08f109be51e9ce55ba789168963fa613d8c87e5703261",
+          "actual_sha256": "df4995483043b8795da08f109be51e9ce55ba789168963fa613d8c87e5703261",
+          "pass": true
+        },
+        "residual": {
+          "elements": 56320,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "6b62875345932a6a2da8295c92f3f50a395e7ba9dba30ab790438be7656faafa",
+          "actual_sha256": "6b62875345932a6a2da8295c92f3f50a395e7ba9dba30ab790438be7656faafa",
+          "pass": true
+        }
+      },
+      "decode": {
+        "q": {
+          "elements": 1280,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "a11a55eacc0025b42a1fe993a47d355e8e3007ed14a51e40fa7beccd2eb75789",
+          "actual_sha256": "a11a55eacc0025b42a1fe993a47d355e8e3007ed14a51e40fa7beccd2eb75789",
+          "pass": true
+        },
+        "k": {
+          "elements": 256,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "3dc1119bdec8e58a873422c47f9ab0ae34ebf35caa221dcf740767e4cbeaf8e6",
+          "actual_sha256": "3dc1119bdec8e58a873422c47f9ab0ae34ebf35caa221dcf740767e4cbeaf8e6",
+          "pass": true
+        },
+        "v": {
+          "elements": 256,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "8f2d730917774a06676ea1297fdd36c3199575e12a1ca251a96c1ec736d31ff3",
+          "actual_sha256": "8f2d730917774a06676ea1297fdd36c3199575e12a1ca251a96c1ec736d31ff3",
+          "pass": true
+        },
+        "attn_input": {
+          "elements": 1280,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "3d3004963f204765f883e0ed613849bd660ee922788b1418c9dd058fc76002b2",
+          "actual_sha256": "3d3004963f204765f883e0ed613849bd660ee922788b1418c9dd058fc76002b2",
+          "pass": true
+        },
+        "residual": {
+          "elements": 1280,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "581f47c65b4f01dff3574fe7f889097f710a606eb11077a6af89e8b97a4879c4",
+          "actual_sha256": "581f47c65b4f01dff3574fe7f889097f710a606eb11077a6af89e8b97a4879c4",
+          "pass": true
+        }
+      }
+    },
+    "after_attention_24": {
+      "prefill": {
+        "y": {
+          "elements": 56320,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "0bf29bbbe204e31ab3596da7d9b4e3ee641ee128820ff80ad340cd4f727c04f6",
+          "actual_sha256": "0bf29bbbe204e31ab3596da7d9b4e3ee641ee128820ff80ad340cd4f727c04f6",
+          "pass": true
+        }
+      },
+      "decode": {
+        "y": {
+          "elements": 1280,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "02217d6c3aa2d2fce8c1c44bd2445c79aab7b5cab278bc6ecf1295ca3029cac6",
+          "actual_sha256": "02217d6c3aa2d2fce8c1c44bd2445c79aab7b5cab278bc6ecf1295ca3029cac6",
+          "pass": true
+        }
+      }
+    },
+    "before_attention_47": {
+      "prefill": {
+        "q": {
+          "elements": 56320,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "b93f5af06e464c23e2c7310e467c7ea1950466c9f65ebddca5c887fc604b8b29",
+          "actual_sha256": "b93f5af06e464c23e2c7310e467c7ea1950466c9f65ebddca5c887fc604b8b29",
+          "pass": true
+        },
+        "k": {
+          "elements": 11264,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "3e3420be30c4aeb4422afd10e5a89cf0a79c6acfdd814a2aadd5daf9112b10e4",
+          "actual_sha256": "3e3420be30c4aeb4422afd10e5a89cf0a79c6acfdd814a2aadd5daf9112b10e4",
+          "pass": true
+        },
+        "v": {
+          "elements": 11264,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "d4a1bbd19474902583fa84ea0ec851ff1e58532fb682a81cef9f3ec2b02b16b1",
+          "actual_sha256": "d4a1bbd19474902583fa84ea0ec851ff1e58532fb682a81cef9f3ec2b02b16b1",
+          "pass": true
+        },
+        "attn_input": {
+          "elements": 56320,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "5c7719c1509f27a469ff89f0e95224603d6ad5dd8830591630a0f48cfd073d70",
+          "actual_sha256": "5c7719c1509f27a469ff89f0e95224603d6ad5dd8830591630a0f48cfd073d70",
+          "pass": true
+        },
+        "residual": {
+          "elements": 56320,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "2b802e0a8d72fea41b7996b00f6ba5f93b0c9ba3d81e18bba5ffa88a82191906",
+          "actual_sha256": "2b802e0a8d72fea41b7996b00f6ba5f93b0c9ba3d81e18bba5ffa88a82191906",
+          "pass": true
+        }
+      },
+      "decode": {
+        "q": {
+          "elements": 1280,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "6a3422dec5db6503853ba8b9efc89ea67f3a556f59bdfb2a236996704b2e898b",
+          "actual_sha256": "6a3422dec5db6503853ba8b9efc89ea67f3a556f59bdfb2a236996704b2e898b",
+          "pass": true
+        },
+        "k": {
+          "elements": 256,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "5fdb5c1d0832b8a9f2d5e5921464c90fc27d16d0e94b8fb04bb9ee0dac4318ff",
+          "actual_sha256": "5fdb5c1d0832b8a9f2d5e5921464c90fc27d16d0e94b8fb04bb9ee0dac4318ff",
+          "pass": true
+        },
+        "v": {
+          "elements": 256,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "c66a9772e230a4748b5465b2a62a472ac55650be788fcbad70ec648eb60a11ec",
+          "actual_sha256": "c66a9772e230a4748b5465b2a62a472ac55650be788fcbad70ec648eb60a11ec",
+          "pass": true
+        },
+        "attn_input": {
+          "elements": 1280,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "06cc410159fff45b02c3422f9913dff299badc47189b7e220e391f7702787f29",
+          "actual_sha256": "06cc410159fff45b02c3422f9913dff299badc47189b7e220e391f7702787f29",
+          "pass": true
+        },
+        "residual": {
+          "elements": 1280,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "089f5c8059d8a3c5fe38be8dd1486840b8baabcf55afc2fbab3d375b9b13844f",
+          "actual_sha256": "089f5c8059d8a3c5fe38be8dd1486840b8baabcf55afc2fbab3d375b9b13844f",
+          "pass": true
+        }
+      }
+    },
+    "after_attention_47": {
+      "prefill": {
+        "y": {
+          "elements": 56320,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "32104b507109c317075463727d5bdd0717674ee5c6811910e8675442377a2ff9",
+          "actual_sha256": "32104b507109c317075463727d5bdd0717674ee5c6811910e8675442377a2ff9",
+          "pass": true
+        }
+      },
+      "decode": {
+        "y": {
+          "elements": 1280,
+          "unequal": 0,
+          "max_abs": 0.0,
+          "rmse": 0.0,
+          "expected_sha256": "02cf3cfc47ce2dcbe709e126626e00ac426a8e38218b13474bb035baf163404f",
+          "actual_sha256": "02cf3cfc47ce2dcbe709e126626e00ac426a8e38218b13474bb035baf163404f",
+          "pass": true
+        }
+      }
+    }
+  },
+  "pass": true
+}
