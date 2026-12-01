@@ -1,0 +1,39 @@
+{
+  "revision": "190ee8d9c6777b7c5f8e7592cc00caf495a90ca7",
+  "checkpoint_sha256": "9dc7e89e30acf473629f98ac3ade535fb05cc044fe7e399b78d0bc957283a5f5",
+  "layers": 48,
+  "capacity": 2048,
+  "compute": "cpuOnly",
+  "versions": {
+    "torch": "2.11.0",
+    "coremltools": "9.0",
+    "transformers": "5.6.2"
+  },
+  "macOS": "26.3.1",
+  "xcode": "Xcode 26.1.1\nBuild version 17B100",
+  "source_commit": "e77398b4eaf44bb4fe3ddbd00d2f5d9dc106ba1f",
+  "hardware": "Apple M4 Pro (Virtual)",
+  "logical_cpus": 6,
+  "memory_bytes": 15032385536,
+  "macOS_build": "25D2128",
+  "packages": 100,
+  "compiled_programs": 100,
+  "manifest_sha256": "33d9b473b2c37aeabc23ff8ab5f02a2a15e958d888e46c68b4d0864dd9dbe885",
+  "manifest_file_count": 502,
+  "runtime_logical_bytes": 4962466771,
+  "source_sha256": {
+    "Sources/ViolettoCoreML/TiledAttention.swift": "5c8a54c3bbc6052d1e8a8237370beedfbbd294ee34f927089840f596192df12a",
+    "Sources/ViolettoCoreML/ViolettoPipeline.swift": "b3cfa3e90e7de4265507beb833614bc865556c397e405f0cdd0400afe8698c3d",
+    "Sources/ViolettoCoreML/Violetto.swift": "51c5fc95908f6cca995352af0fb2ea241ad7a8b8b3176b062c7433ff2ea66eb2",
+    "Sources/ViolettoTokenizer/ViolettoTokenizer.swift": "65227e21da6f1f32531beecc20e2dfb975970cf36abc8dd8c9b3187abda8b913",
+    "Sources/ViolettoCLI/main.swift": "c8ff9cf668a90531597e735209c90a7df0493cd84b6897609ff452f75d5a995d",
+    "scripts/build_release_model.py": "d882a9887f462c902b90859477dbccd22308c171520b8bde1591da6564c19495",
+    "scripts/convert_mac_v1_nonattention.py": "b82d7737a3c68eb29632a4b05cca6b9ad9adb5cd4b99f870494395113b0795db",
+    "scripts/build_release_attention.py": "9f3eca91908711ca9c234889fd4e0591b3d486a91c31c4e11aad834eb33cd482",
+    "scripts/probe_release_attention.py": "882474d825e288da2e93eb9c5774af2a6bad9d129aeac50c053b96516bafa5d3",
+    "scripts/flash_exp_mil.py": "b3377bc00a1b4b5034b2402a75e23aa0b9728382c9411aa20e840608f4dac338",
+    "coreml_port/ordered_xsa.py": "4ad665510ec065a25bfa8914e47e8a9768c66f1d2e552542cf12e894947de227",
+    "coreml_port/ordered_norm.py": "974cb9dcdd4e1299e19535581a6ecbb1d37a51ec26f430e4509f563277e91b32",
+    "coreml_port/ordered_linear.py": "699e1c9c5e7f57879ad009cd4a10498162dbab25f599aa46b21eef62ea2106f2"
+  }
+}

@@ -12,9 +12,9 @@
 | Reproducible full CPU model | [Public build instructions](setup.md#build-the-swift-cpu-candidate-from-public-inputs) for all 48 layers and 100 compiled programs. The builder checks upstream SHA-256 identities; the runtime verifies the local file manifest. Weights and binaries are not in Git. |
 | Python-free inference | [Swift library, CLI and client example](../README.md). Seven release tests passed on the primary Mac with a real model, including fresh state, interruption and budget checks. |
 | Named hardware evidence | [Virtual M4 Pro results](../evidence/10-mac-pipeline/REPORT.md): 46/46 uninstrumented short and window score vectors pass, with startup, throughput and memory measurements. These tests do not qualify GPU, ANE, original NVIDIA behavior, or other Apple hardware. |
-| Exact completed streams | **Blocked:** [three mathematically correct answers, two exact streams](../evidence/10-mac-pipeline/answers/results.json). The quadratic diverges after 233 matching IDs. Passing the bounded score suite is not a substitute for this check. |
+| Exact completed streams | The [scalar-tail correction](../evidence/12-mac-v1/REPORT.md) restores the exact 703-token quadratic on the primary Mac. The [previous model](../evidence/10-mac-pipeline/answers/results.json) diverged after 233 matching IDs. |
 
-To qualify a correction, first reproduce the quadratic divergence on the identical token history and find the first arithmetic difference. Retest the corrected operation on real activations, then the uninstrumented 46-row suite, the model-enabled Swift tests and all three complete CLI outputs. Repeat the candidate from public inputs on a second named Mac. Do not change the frozen upstream answers or score limits to obtain a pass.
+For the corrected candidate, require a passing 234-row quadratic replay, the uninstrumented 46-row suite, the model-enabled Swift tests and all three complete CLI outputs. Repeat the build from public inputs, short scores, lifecycle tests and complete answers on a second named Mac. Do not change the frozen upstream answers or score limits to obtain a pass.
 
 ## Historical GPU investigation
 
