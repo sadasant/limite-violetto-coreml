@@ -19,8 +19,8 @@ Compiled layers 44–47
 Package counts and sizes:
      100
      100
-4.6G	/Users/runner/second-mac.zpAJsv/candidate/model
-4.6G	/Users/runner/second-mac.zpAJsv/candidate/packages
+4.6G	$R/candidate/model
+4.6G	$R/candidate/packages
 
 Build time:
 Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline:  75%|███████▌  | 9/12 [00:00<00:00, 79.65 passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 82.61 passes/s]

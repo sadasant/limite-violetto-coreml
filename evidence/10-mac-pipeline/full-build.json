@@ -1,0 +1,35 @@
+{
+  "revision": "190ee8d9c6777b7c5f8e7592cc00caf495a90ca7",
+  "checkpoint_sha256": "9dc7e89e30acf473629f98ac3ade535fb05cc044fe7e399b78d0bc957283a5f5",
+  "layers": 48,
+  "compute": "cpuOnly",
+  "capacity": 2048,
+  "versions": {
+    "torch": "2.11.0",
+    "coremltools": "9.0",
+    "transformers": "5.6.2"
+  },
+  "macOS": "26.3.1",
+  "xcode": "Xcode 26.1.1\nBuild version 17B100",
+  "hardware": "Apple M4 Pro (Virtual)",
+  "logical_cpus": 6,
+  "memory_bytes": 15032385536,
+  "macOS_build": "25D2128",
+  "packages": 100,
+  "compiled_programs": 100,
+  "manifest_sha256": "b35c2e76afff67a5150ecdb6911f843f2281eb62781cb08408cd3224a437c2a6",
+  "manifest_file_count": 502,
+  "runtime_logical_bytes": 4962478892,
+  "source_sha256": {
+    "Sources/ViolettoCoreML/TiledAttention.swift": "3483d380e060155139674af6a3b06103404230b5674c78efe0455a40a2a7e100",
+    "Sources/ViolettoCoreML/Violetto.swift": "51c5fc95908f6cca995352af0fb2ea241ad7a8b8b3176b062c7433ff2ea66eb2",
+    "Sources/ViolettoCoreML/ViolettoPipeline.swift": "b3cfa3e90e7de4265507beb833614bc865556c397e405f0cdd0400afe8698c3d",
+    "scripts/build_release_model.py": "d882a9887f462c902b90859477dbccd22308c171520b8bde1591da6564c19495",
+    "scripts/convert_mac_v1_nonattention.py": "b82d7737a3c68eb29632a4b05cca6b9ad9adb5cd4b99f870494395113b0795db",
+    "scripts/build_release_attention.py": "4d9a4a4ec4bc73623081e7802fcd16c054fb6e57a1fdadaf86e2cdf8b7e3f08d",
+    "scripts/flash_exp_mil.py": "b3377bc00a1b4b5034b2402a75e23aa0b9728382c9411aa20e840608f4dac338",
+    "coreml_port/ordered_xsa.py": "4ad665510ec065a25bfa8914e47e8a9768c66f1d2e552542cf12e894947de227",
+    "coreml_port/ordered_linear.py": "699e1c9c5e7f57879ad009cd4a10498162dbab25f599aa46b21eef62ea2106f2",
+    "coreml_port/ordered_norm.py": "974cb9dcdd4e1299e19535581a6ecbb1d37a51ec26f430e4509f563277e91b32"
+  }
+}
