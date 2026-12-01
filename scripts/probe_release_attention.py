@@ -27,7 +27,11 @@ def four_lane_dot(mb, q, k):
             return [x]
         if not tail:
             return mb.split(x=x, axis=-1, num_splits=blocks)
-        return mb.split(x=x, axis=-1, split_sizes=[4]*blocks + [1]*tail)
+        if not blocks:
+            return mb.split(x=x, axis=-1, num_splits=tail)
+        main, rest = mb.split(x=x, axis=-1, split_sizes=[4 * blocks, tail])
+        return [*(mb.split(x=main, axis=-1, num_splits=blocks) if blocks > 1 else [main]),
+                *(mb.split(x=rest, axis=-1, num_splits=tail) if tail > 1 else [rest])]
     q4, k4 = split(q), split(k)
     def term(a, b):
         return mb.mul(x=mb.expand_dims(x=a, axes=[-2]), y=mb.expand_dims(x=b, axes=[-3]))
