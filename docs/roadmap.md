@@ -2,9 +2,9 @@
 
 **The Mac release target is Paradigma’s pinned Transformers CPU implementation.** [Core ML attention in all 48 layers](../evidence/08-coreml-attention/REPORT.md#from-a-single-prompt-to-cached-decoding) reproduced 30/30 frozen score vectors with the rest of the model in Transformers. The historical runner and its 674-token response remain a separate baseline.
 
-**Decision before integration:** [upstream cached and full-prefix scores can be more than 0.08 apart](../evidence/07-upstream-reference/REPORT.md#the-upstream-reference-depends-on-how-the-tokens-are-submitted). Both cannot be release oracles for the same output at ±0.04. Recommended v1: accept a complete prompt and stream output one token at a time; compare to upstream running that same prompt and decode sequence. Do not promise invariant scores across arbitrary input partitions. Leave the historical validator intact.
+**v1 call contract:** submit the complete, unpadded prompt once, then decode one token per cached call, with at most 2,048 prompt and generated tokens combined. Compare scores with upstream running that same schedule: max absolute error ≤0.04 over all 151,667 valid tokens and matching top-1 when the reference margin exceeds 0.08. Stop greedy generation at the pinned upstream EOS (151643) or the token budget. [Upstream scores depend on the call schedule](../evidence/07-upstream-reference/REPORT.md#the-upstream-reference-depends-on-how-the-tokens-are-submitted); v1 does not promise invariant scores across arbitrary partitions. The historical validator is unchanged.
 
-If adopted, the remaining deliverables are:
+Remaining deliverables:
 
 1. A prompt/decode reference suite with explicit call schedules, tokenizer/template IDs, EOS and expected finished answers. Cover tiny inputs, eviction at the 1,025-key local span, global-attention layers and the 2,048-token capacity limit.
 2. A reusable attention graph for those schedules in an uninstrumented four-layer shard, then a complete CPU model reproducibly built from the public weight snapshot. Rerun score, cache, lifecycle and completed-generation checks on the **complete model**, without the Torch host. Fixed-shape diagnostic models are not the distribution.

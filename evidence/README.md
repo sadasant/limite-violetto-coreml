@@ -4,6 +4,8 @@
 
 The [native attention shape screen](08-coreml-attention/REPORT.md#from-a-single-prompt-to-cached-decoding) matched 30/30 score hashes when Core ML handled all 48 attention calls and Transformers handled the rest. The [upstream schedule comparison](07-upstream-reference/REPORT.md#the-upstream-reference-depends-on-how-the-tokens-are-submitted) found incompatible full-prefix and cached targets at 35/49 tested endpoints, without using Core ML.
 
+The [completed-answer reference](09-generation-reference/REPORT.md) records every generated ID for the three greedy math prompts. Pinned Transformers CPU returned 391, 5, and −7 or 7, then EOS 151643, on two independent process runs. These are comparison fixtures for the Mac port, not Core ML generation results.
+
 Phases 01–06g are **recorded September 22–24, 2026 experiments**, imported on October 7. Paths in selected report copies are redacted; raw captures, logs, binary artifacts, and host-bound compiled identities remain in the local archive. Read [archive and integrity boundaries](../docs/archive.md) before checking historical hashes or attempting replay.
 
 For those results, start with the [CPU promotion decision](05g-integration/decision.json), the [practical CPU comparison](05-practical/REPORT.md), the [failed full GPU screen](06b-full-gpu/REPORT.md), and the [latest GPU localization](06g-gpu-residual/REPORT.md). Original NVIDIA parity, ANE, GPU correctness, actual GPU placement, and clean-machine Core ML installation remain unqualified.
