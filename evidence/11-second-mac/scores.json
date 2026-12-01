@@ -1,0 +1,78 @@
+{
+  "layers": 48,
+  "passed": false,
+  "rows": [
+    {
+      "case": "prompt0_s0",
+      "sha256": "c3228d63a9fb74c740e538396803c937264fb9e190d259bed54c0237d7007015",
+      "upstream_sha256": "01968f19db3ab921cade34c3f895bf07a33da14c0153a588de76cd4abde60242",
+      "max_abs": 0.2027444839477539,
+      "unequal": 134606,
+      "top1": 151665,
+      "upstream_top1": 151665,
+      "margin": 15.04189395904541,
+      "above_limit": 857,
+      "passed": false
+    },
+    {
+      "case": "prompt0_s1",
+      "sha256": "157613fb83bd9f7ffb287dc6367e6a42714821130b97b8e6fcd0c9571afccd21",
+      "upstream_sha256": "1545f8da1bde4aa52f20f2a4f7fe3b24c85df4d94a95d1e256e70e319059de9f",
+      "max_abs": 0.21509885787963867,
+      "unequal": 93224,
+      "top1": 1654,
+      "upstream_top1": 1654,
+      "margin": 2.0886669158935547,
+      "above_limit": 162,
+      "passed": false
+    },
+    {
+      "case": "prompt1_s0",
+      "sha256": "6f97fbe710ed3905cc402656868581c6ca8cee9eeb0f2f8c3b541632c7435688",
+      "upstream_sha256": "25090facf18b5b7c0b86fb4d2658caab7cd600fb761638501e455b782a94e008",
+      "max_abs": 0.1616213321685791,
+      "unequal": 128941,
+      "top1": 151665,
+      "upstream_top1": 151665,
+      "margin": 15.25825309753418,
+      "above_limit": 691,
+      "passed": false
+    },
+    {
+      "case": "prompt1_s1",
+      "sha256": "e1ab71cb29e1497136fad14dc8ebd71f0a614fd33b5fbbbde8b61753ee053c46",
+      "upstream_sha256": "20faebd6bb7f83b4fcbf484717ddb7a08ba55ddcd800bff8bd7807f9f541f4ab",
+      "max_abs": 0.21815967559814453,
+      "unequal": 150812,
+      "top1": 1654,
+      "upstream_top1": 1654,
+      "margin": 3.005382537841797,
+      "above_limit": 1173,
+      "passed": false
+    },
+    {
+      "case": "prompt2_s0",
+      "sha256": "97fa8b126d358abc201526d0d0e027e29c20b9376a09afeb81da2c58a244680c",
+      "upstream_sha256": "d5c49842086d75a83495bc27609ee197c10dda825cf64c1909c14184ad245732",
+      "max_abs": 0.2539973258972168,
+      "unequal": 151566,
+      "top1": 151665,
+      "upstream_top1": 151665,
+      "margin": 16.244155883789062,
+      "above_limit": 2945,
+      "passed": false
+    },
+    {
+      "case": "prompt2_s1",
+      "sha256": "852bee3e906dbe793addb8f441b510f280959baf5ec88194d08c6705c0989160",
+      "upstream_sha256": "a5758ed550afd66d3e216bc2faecb71453dc3df2141a2674847289059c4c6ac5",
+      "max_abs": 0.11753702163696289,
+      "unequal": 103372,
+      "top1": 1654,
+      "upstream_top1": 1654,
+      "margin": 3.66754150390625,
+      "above_limit": 106,
+      "passed": false
+    }
+  ]
+}

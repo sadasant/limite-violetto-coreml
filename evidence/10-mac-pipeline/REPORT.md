@@ -8,7 +8,15 @@ The same two Core ML packages serve all query and key lengths: one query row for
 
 The [unmodified upstream capture](upstream-boundaries.json) records 36 local and 12 global layers. After the 1,025th token, local decode drops key 0; global decode still sees it. In a fresh 2,047-token prefill the local layers instead see all 2,047 keys with a per-query mask. The following decode sees 1,025 local and 2,048 global keys. The [row replay](attention-samples.json) compared 76,800 real BF16 attention elements in two layers, drawn from tiny prefixes, eviction and capacity. None differed.
 
-With upstream retaining the active keys and values, [all 13 complete score vectors](attention-boundaries.json) matched their upstream hashes with no local BF16 differences in 624 calls. The rest of this diagnostic still runs in Transformers. The four-layer token-input test above uses a separate Swift KV cache. No arbitrary-input-partition, GPU, or ANE claim follows.
+With upstream retaining the active keys and values, [all 13 complete score vectors](attention-boundaries.json) matched their upstream hashes with no local BF16 differences in 624 calls. A second run with [Swift retaining its own KV cache](attention-swift-cache.json) reproduced the same 13 vectors, again with zero attention differences in 624 calls. The rest of both diagnostics runs in Transformers. No arbitrary-input-partition, GPU, or ANE claim follows.
+
+## First complete build: runnable, not qualified
+
+The original four-layer build passed the short test above but only [9 of 34 longer-schedule hidden-state comparisons](four-long-before-xsa.json). On the 128-token prefill, the first differing position was 47. Replaying the original components **on exact upstream inputs**, the outputs of post-attention layers 1, 2 and 3 had respectively 95, 1 and 108 unequal entries. On the 44-token chat prefill, the [independent second Mac](../11-second-mac/REPORT.md) instead found its first difference in post-attention layer 6. These are zero-based layer indices. The head alone receiving upstream hidden states passed; this does not qualify the scores of the connected model.
+
+Both Macs compiled all 100 Core ML programs (4.6 GiB compiled) without the historical archive. Both failed the full-model score gate on all six chat calls. On the second Mac all six winners matched, despite errors as high as 0.254. The Python-free `violetto --json --max-new-tokens 2` returned IDs `[151665,1654]`, text `<think>We` and `stop: length` for `Compute 17 * 23.` on the first Mac. It rejected a negative limit and a manifest with missing files. None of these checks is a completed native answer.
+
+On the first Mac only the one-token prefill passed in the [12-row full-model short screen](full-short-before-xsa.json). All nine [32-token pilot endpoints](p32-before-xsa.json) failed. The eighth cached update also failed the winner rule: upstream chose 3555 with margin 0.08814; Swift chose 22603. Compare within each host; native scores did not always have the same hash across the two virtual Macs.
 
 ## Rebuild from public inputs
 

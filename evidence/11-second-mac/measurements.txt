@@ -1,0 +1,108 @@
+Build UTC start and finish:
+Tue Dec  1 21:32:52 UTC 2026
+Tue Dec  1 21:37:31 UTC 2026
+
+Build milestones:
+Compiled layers 0–3
+Compiled layers 4–7
+Compiled layers 8–11
+Compiled layers 12–15
+Compiled layers 16–19
+Compiled layers 20–23
+Compiled layers 24–27
+Compiled layers 28–31
+Compiled layers 32–35
+Compiled layers 36–39
+Compiled layers 40–43
+Compiled layers 44–47
+
+Package counts and sizes:
+     100
+     100
+4.6G	/Users/runner/second-mac.zpAJsv/candidate/model
+4.6G	/Users/runner/second-mac.zpAJsv/candidate/packages
+
+Build time:
+Running MIL backend_mlprogram pipeline:   0%|          | 0/12 [00:00<?, ? passes/s]Running MIL backend_mlprogram pipeline:  75%|███████▌  | 9/12 [00:00<00:00, 79.65 passes/s]Running MIL backend_mlprogram pipeline: 100%|██████████| 12/12 [00:00<00:00, 82.61 passes/s]
+      278.93 real       266.67 user        11.66 sys
+          3955228672  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1675093  page reclaims
+                5207  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                4056  voluntary context switches
+              116393  involuntary context switches
+           191367168  peak memory footprint
+
+Reference time:
+Loading weights:   0%|          | 0/599 [00:00<?, ?it/s]Loading weights:  68%|██████▊   | 410/599 [00:00<00:00, 4062.19it/s]Loading weights: 100%|██████████| 599/599 [00:00<00:00, 4957.92it/s]
+        4.79 real         9.16 user         0.81 sys
+          3767418880  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              249268  page reclaims
+                  77  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 269  voluntary context switches
+               40469  involuntary context switches
+          1715316544  peak memory footprint
+
+Native replay:
+prompt0_s0 44
+prompt0_s1 45
+prompt1_s0 58
+prompt1_s1 59
+prompt2_s0 48
+prompt2_s1 49
+       53.54 real        83.74 user        11.19 sys
+         10325753856  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1279813  page reclaims
+              254489  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                4630  voluntary context switches
+              467589  involuntary context switches
+           337712320  peak memory footprint
+
+Comparator exit code:
+1
+
+Instrumented prompt0 prefill replay:
+model_init_seconds 2.0240060416666665
+prompt0_s0 44
+       11.61 real        19.71 user         3.30 sys
+          8718172160  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              593971  page reclaims
+                   1  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                 296  voluntary context switches
+              125888  involuntary context switches
+           184353472  peak memory footprint
