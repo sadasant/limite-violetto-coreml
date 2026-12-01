@@ -10,6 +10,18 @@ A reproducible research record for running [Paradigma Limite 1B – Violetto](ht
 
 **Native Core ML attention now passes the 30-row Mac screen.** On an Apple M4 Pro (Virtual), replacing all 48 attention calls in Transformers reproduced all 30 upstream score vectors byte for byte, including cached decode through 520 tokens. This is not yet a complete Core ML model. The [shape screen](evidence/08-coreml-attention/REPORT.md#from-a-single-prompt-to-cached-decoding) records the passing and failing graphs. A separate [upstream-only test](evidence/07-upstream-reference/REPORT.md#the-upstream-reference-depends-on-how-the-tokens-are-submitted) shows why v1 needs to specify how prompts and cached tokens are submitted: the same input IDs need not give the same scores under different call schedules.
 
+**Swift tokenizer:** the `ViolettoTokenizer` SwiftPM product encodes one user message with the release template and decodes streamed token IDs without Python. It does not run the model. On macOS, `swift test -c release` checks the three prompt ID arrays and streams all three [completed upstream answers](evidence/09-generation-reference/REPORT.md) back to the exact reference UTF-8 bytes.
+
+```swift
+import Foundation
+import ViolettoTokenizer
+
+let tokenizer = try ViolettoTokenizer(tokenizerJSON: URL(fileURLWithPath: "sources/model/tokenizer.json"))
+let promptIDs = tokenizer.encodeUserPrompt("Compute 17 * 23.")  // 44 tokens
+var decoder = tokenizer.makeStreamDecoder()
+// For each generated ID: try decoder.append(id); after the last ID: decoder.finish().
+```
+
 ## What the evidence supports
 
 | Path | Recorded result | Limits |
