@@ -26,6 +26,12 @@ With only that correction, the connected four-layer pipeline passed [34/34 long-
 
 On the same 44-token chat prompt, the XSA correction alone still left 230 unequal entries in the output of layer 19, even with exact upstream inputs. This layer also computes a per-head gate with a 128-channel dot product. [The single-operation replay](gate19.json) changed only that projection to the ordered BF16 dot used for the backbone projections, removing all 230 differences on prefill and preserving exact decode. The converter uses the same operation for this gate in every layer. To reproduce, build and replay `after_attention_19` on `--series prompt0` before and after the gate change.
 
+## One head score still exceeded the limit
+
+With both decoder corrections but the previous head, the full model passed [11/12 short rows](full-short-before-head.json), including all six chat calls. At `p1_s2`, just one valid score exceeded the limit (0.05626726 versus 0.04). Supplying the exact upstream final hidden state to the old native head reproduced the entire failing score vector byte for byte. This is a head error; it does not require altering the attention or cache. The same independent head test on the 1,023-token prefill found one score off by 0.04920411.
+
+Changing the head's projection to the same ordered dot before BF16 rounding brought the worst difference on these two inputs to 0.00000191. The [eight isolated head replays](head-projection.json) include a fresh chat prefill, tiny cached decode, 128-token prefill/decode, and 1,023-token prefill. Each kept the original vocabulary and sigmoid softcap. A separate check of the ordered dot in Torch matched every reference raw BF16 logit on all eight inputs. Run the full pipeline with `--series p1` to reproduce the connected regression before and after this change.
+
 ## Rebuild from public inputs
 
 On an arm64 Mac, create `$R/hf` and download `$R/upstream` with the [pinned environment and snapshot commands](../07-upstream-reference/REPORT.md#reproduce-on-an-arm64-mac). The builder additionally needs coremltools 9.0. Use a fresh output directory. Weights, packages, and host-compiled artifacts are not tracked in Git.

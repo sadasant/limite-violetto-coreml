@@ -44,7 +44,7 @@ class Head(nn.Module):
         self.register_buffer('weight', read_weights(file, ['embed_tokens.weight'])[0].float())
 
     def forward(self, x):
-        return 23 * torch.sigmoid((Q(F.linear(x, self.weight)) + 5) / 7.5)
+        return 23 * torch.sigmoid((Q(ordered_linear(x, self.weight)) + 5) / 7.5)
 
 
 class BeforeAttention(nn.Module):
