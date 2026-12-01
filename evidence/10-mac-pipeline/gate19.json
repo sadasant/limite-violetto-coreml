@@ -1,0 +1,42 @@
+{
+  "before": {
+    "prefill": {
+      "elements": 56320,
+      "unequal": 230,
+      "max_abs": 32.0,
+      "rmse": 0.5623209967114042,
+      "expected_sha256": "c928c0d19fd4648ab8930f6534d5f038757cbfdd86cb0f89023573d743828fcf",
+      "actual_sha256": "05b5c920ef94048ae4803f44a2d4ab38236951c4d67a0148473fac41cd129d2c",
+      "pass": false
+    },
+    "decode": {
+      "elements": 1280,
+      "unequal": 0,
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "expected_sha256": "f5ada7d11fbf3994c2a47223997607852ca83932888527f691f088c85e6265c1",
+      "actual_sha256": "f5ada7d11fbf3994c2a47223997607852ca83932888527f691f088c85e6265c1",
+      "pass": true
+    }
+  },
+  "after": {
+    "prefill": {
+      "elements": 56320,
+      "unequal": 0,
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "expected_sha256": "c928c0d19fd4648ab8930f6534d5f038757cbfdd86cb0f89023573d743828fcf",
+      "actual_sha256": "c928c0d19fd4648ab8930f6534d5f038757cbfdd86cb0f89023573d743828fcf",
+      "pass": true
+    },
+    "decode": {
+      "elements": 1280,
+      "unequal": 0,
+      "max_abs": 0.0,
+      "rmse": 0.0,
+      "expected_sha256": "f5ada7d11fbf3994c2a47223997607852ca83932888527f691f088c85e6265c1",
+      "actual_sha256": "f5ada7d11fbf3994c2a47223997607852ca83932888527f691f088c85e6265c1",
+      "pass": true
+    }
+  }
+}

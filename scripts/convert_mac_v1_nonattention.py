@@ -125,7 +125,7 @@ class AfterAttention(nn.Module):
             vn = ordered_xsa_normalize(v).unsqueeze(3)
             credit = ordered_xsa_dot(y, vn)
             y = Q(y - Q(self.alpha * credit * vn)).reshape(1, -1, 10, 128)
-        gate = Q(2 * Q(torch.sigmoid(Q(F.linear(attn_input[..., :128], self.ag)))))
+        gate = Q(2 * Q(torch.sigmoid(Q(ordered_linear(attn_input[..., :128], self.ag)))))
         y = Q(y * gate.unsqueeze(-1)).reshape(1, -1, 1280)
         out = Q(ordered_linear(y, self.o))
         mixed = Q(Q(self.resid_attn * residual) + Q(self.post_attn * out))

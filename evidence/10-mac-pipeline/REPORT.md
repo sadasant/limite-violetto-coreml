@@ -24,6 +24,8 @@ The post-attention projection subtracts a component along the current value vect
 
 With only that correction, the connected four-layer pipeline passed [34/34 long-schedule comparisons](four-long.json) and reproduced the [12/12 short results](four-short.json) without a changed byte. This includes all 2,047 positions of a fresh prefill and its decode at 2,048. These hashes cover the fourth layer's output, **not** token scores or generated answers. To repeat the longer suite use `--series p32 p128 p512 p1023 p1026 p2047` in the reference command below. To replay isolated components at the original failure, pass `--series p128` to `scripts/validate_mac_v1_nonattention.py`; it feeds the same projection batches of at most 64 rows as Swift.
 
+On the same 44-token chat prompt, the XSA correction alone still left 230 unequal entries in the output of layer 19, even with exact upstream inputs. This layer also computes a per-head gate with a 128-channel dot product. [The single-operation replay](gate19.json) changed only that projection to the ordered BF16 dot used for the backbone projections, removing all 230 differences on prefill and preserving exact decode. The converter uses the same operation for this gate in every layer. To reproduce, build and replay `after_attention_19` on `--series prompt0` before and after the gate change.
+
 ## Rebuild from public inputs
 
 On an arm64 Mac, create `$R/hf` and download `$R/upstream` with the [pinned environment and snapshot commands](../07-upstream-reference/REPORT.md#reproduce-on-an-arm64-mac). The builder additionally needs coremltools 9.0. Use a fresh output directory. Weights, packages, and host-compiled artifacts are not tracked in Git.
