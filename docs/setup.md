@@ -1,5 +1,38 @@
 # Setup and reproduction
 
+## Build the Swift CPU candidate from public inputs
+
+Use an Apple Silicon Mac with Xcode (including `xcrun coremlcompiler`) and `uv`. The measured environment is macOS 26.3.1 and Xcode 26.1.1; the Swift deployment target is not a qualification of every macOS 15+ host. Allow space for the 2.07 GB checkpoint, about 4.6 GiB each for the packages and compiled directory, and additional converter scratch space. The [current score evidence](../evidence/10-mac-pipeline/REPORT.md) determines whether a build is qualified; a successful conversion does not.
+
+Run from the repository root. This creates a fresh directory outside the checkout; keep its path. The two replacement wheel hashes are for CPython 3.12 on arm64 macOS and for platform-independent setuptools. All other hashes, including coremltools 9.0, come from the historical lock without changing it.
+
+```sh
+set -eu
+R=$(mktemp -d)
+echo "Build directory: $R"
+xcrun --find coremlcompiler
+uv venv -p 3.12.9 "$R/hf"
+grep -vE '^(torch|setuptools)==' requirements-investigation.lock > "$R/mac.lock"
+printf '%s\n' \
+  'torch==2.11.0 --hash=sha256:4b5866312ee6e52ea625cd211dcb97d6a2cdc1131a5f15cc0d87eec948f6dd34' \
+  'setuptools==81.0.0 --hash=sha256:fdd925d5c5d9f62e4b74b30d6dd7828ce236fd6ed998a08d81de62ce5a6310d6' >> "$R/mac.lock"
+uv pip install --python "$R/hf/bin/python" --require-hashes --no-deps -r "$R/mac.lock"
+uv pip check --python "$R/hf/bin/python"
+"$R/hf/bin/python" - "$R/upstream" <<'PY'
+import json, sys
+from pathlib import Path
+from huggingface_hub import snapshot_download
+pins = json.loads(Path('evidence/07-upstream-reference/snapshot.json').read_text())
+snapshot_download(pins['model'], revision=pins['revision'], local_dir=sys.argv[1],
+                  allow_patterns=list(pins['sha256']))
+PY
+HF_HUB_OFFLINE=1 "$R/hf/bin/python" scripts/build_release_model.py "$R/upstream" "$R/candidate"
+swift build -c release
+.build/release/violetto --json --max-new-tokens 2 "$R/candidate/model" 'Compute 17 * 23.'
+```
+
+The builder checks every pinned snapshot digest before conversion. The CLI uses only the compiled `model/` directory and the macOS frameworks. To exercise request cancellation, fresh cache state, and the combined 2,048-token limit using that directory, run `VIOLETTO_MODEL_DIRECTORY="$R/candidate/model" swift test -c release`; without the environment variable the model-backed test skips. To compare all three completed greedy streams, run `"$R/hf/bin/python" scripts/check_release_answers.py .build/release/violetto "$R/candidate/model" "$R/answers"`. This launches the native CLI; Python compares its results and is not the inference runtime.
+
 ## Review without model execution
 
 Run `python3 scripts/verify_repository.py` from the repository root. This checks imported file identities, Python syntax, and JSON parseability without importing Torch, reading weights, loading Core ML, or accessing the network.

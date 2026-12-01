@@ -13,6 +13,7 @@ let package = Package(
         .target(name: "ViolettoTokenizer"),
         .target(name: "ViolettoCoreML", dependencies: ["ViolettoTokenizer"]),
         .executableTarget(name: "ViolettoCLI", dependencies: ["ViolettoCoreML"]),
+        .testTarget(name: "ViolettoCoreMLTests", dependencies: ["ViolettoCoreML"]),
         .testTarget(
             name: "ViolettoTokenizerTests",
             dependencies: ["ViolettoTokenizer"],

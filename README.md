@@ -6,7 +6,7 @@ A reproducible research record for running [Paradigma Limite 1B – Violetto](ht
 
 [Setup and reproduction](docs/setup.md) · [Evidence](evidence/README.md) · [Research roadmap](docs/roadmap.md) · [Archive and integrity](docs/archive.md) · [Licenses and attribution](LICENSE.md)
 
-**Try the Mac CPU candidate (not v1).** All 48 layers can be [built from the public checkpoint](evidence/10-mac-pipeline/REPORT.md#rebuild-from-public-inputs). Once built, the Swift library and CLI need neither Python nor network access. On the M4 Pro test Mac the CLI generated `<think>We` for the two-token example below. That first token matches the upstream winner, but its score vector fails the release limit: 1,113 valid scores differ by more than 0.04. Do not use this build as a substitute for the Transformers reference.
+**Try the Mac CPU candidate (not v1).** All 48 layers can be [built from the public checkpoint](docs/setup.md#build-the-swift-cpu-candidate-from-public-inputs). Once built, the Swift library and CLI need neither Python nor network access. The first build failed the full-model score gate on two Macs. After decoder corrections, all six chat score rows passed on the first Mac; a tiny-prefix failure was isolated to one vocabulary score and the output head was corrected. See the [qualification results](evidence/10-mac-pipeline/REPORT.md). Matching the first token is not a completed-answer test.
 
 ```sh
 swift build -c release
