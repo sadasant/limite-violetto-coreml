@@ -1,0 +1,30 @@
+{
+  "case": "prompt0_s0",
+  "upstream_sha256": "01968f19db3ab921cade34c3f895bf07a33da14c0153a588de76cd4abde60242",
+  "upstream_top1": 151665,
+  "upstream_margin": 15.04189395904541,
+  "modes": {
+    "native": {
+      "elements": 151667,
+      "unequal": 151544,
+      "max_abs": 0.23599958419799805,
+      "sha256": "75987bd9baf8a3e4b0cfbd07b290232856e84832b21c1457074a40a7ea51d0a5",
+      "calls": 48,
+      "top1": 151665,
+      "above_limit": 3812,
+      "token_at_max": 2477,
+      "passed": false
+    },
+    "split": {
+      "elements": 151667,
+      "unequal": 125608,
+      "max_abs": 0.20914077758789062,
+      "sha256": "5f48cab170a6b51ac79fb0f8f6f0a84c5f21bf53b99419837437415c9e5450ad",
+      "calls": 48,
+      "top1": 151665,
+      "above_limit": 697,
+      "token_at_max": 3491,
+      "passed": false
+    }
+  }
+}

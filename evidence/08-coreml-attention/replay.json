@@ -1,0 +1,53 @@
+{
+  "fixture_sha256": "2463ba52061aca7f8e2f37f55ba9223b985d9b864fccab15ec55e56d7e594e64",
+  "torch": "2.11.0",
+  "controls_passed": true,
+  "layer0": {
+    "native": {
+      "elements": 56320,
+      "unequal": 4890,
+      "max_abs": 0.125,
+      "sha256": "1600504032d9f8593cf331b3846aa84cb9f22eda9cf838ba1597688245b56369"
+    },
+    "split": {
+      "elements": 56320,
+      "unequal": 53,
+      "max_abs": 0.0625,
+      "sha256": "3ce547db512b01dbad4cd332329f54d3b0ac5652de27d7802c345ba61bdbc95d",
+      "vs_explicit_torch": {
+        "elements": 56320,
+        "unequal": 1,
+        "max_abs": 0.015625,
+        "sha256": "3ce547db512b01dbad4cd332329f54d3b0ac5652de27d7802c345ba61bdbc95d"
+      }
+    }
+  },
+  "split_with_identity_values": {
+    "elements": 56320,
+    "unequal": 2,
+    "max_abs": 0.0009765625,
+    "sha256": "6f68f2ad22ceb7ef79c40509af8421f5e063a5ef72fd48874eaa3659c9350f6d",
+    "first_differences": [
+      {
+        "bhqd": [
+          0,
+          1,
+          15,
+          7
+        ],
+        "coreml": 0.0390625,
+        "upstream": 0.039306640625
+      },
+      {
+        "bhqd": [
+          0,
+          2,
+          2,
+          0
+        ],
+        "coreml": 0.216796875,
+        "upstream": 0.2158203125
+      }
+    ]
+  }
+}

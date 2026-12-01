@@ -6,6 +6,10 @@ A reproducible research record for running [Paradigma Limite 1B – Violetto](ht
 
 [Setup and reproduction](docs/setup.md) · [Evidence](evidence/README.md) · [Research roadmap](docs/roadmap.md) · [Archive and integrity](docs/archive.md) · [Licenses and attribution](LICENSE.md)
 
+**December 1 release check:** the historical portable CPU runner reproduced 27/27 archived score vectors, but 0/30 vectors passed against Paradigma’s pinned Transformers implementation on Mac CPU. In a diagnostic run, substituting upstream’s CPU attention operation reproduced all 30 vectors byte for byte. The 674-token Core ML result remains a match to the historical reference only. See the [attention trace and reproduction commands](evidence/07-upstream-reference/REPORT.md).
+
+**Native Core ML attention now passes the 30-row Mac screen.** On an Apple M4 Pro (Virtual), replacing all 48 attention calls in Transformers reproduced all 30 upstream score vectors byte for byte, including cached decode through 520 tokens. This is not yet a complete Core ML model. The [shape screen](evidence/08-coreml-attention/REPORT.md#from-a-single-prompt-to-cached-decoding) records the passing and failing graphs. A separate [upstream-only test](evidence/07-upstream-reference/REPORT.md#the-upstream-reference-depends-on-how-the-tokens-are-submitted) shows why v1 needs to specify how prompts and cached tokens are submitted: the same input IDs need not give the same scores under different call schedules.
+
 ## What the evidence supports
 
 | Path | Recorded result | Limits |

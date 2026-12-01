@@ -1,8 +1,12 @@
 # Evidence index
 
-These are **recorded September 22–24, 2026 experiments**, imported on October 7. They are not fresh inference results. Paths in selected report copies are redacted; raw captures, logs, binary artifacts, and host-bound compiled identities remain in the local archive. Read [archive and integrity boundaries](../docs/archive.md) before checking historical hashes or attempting replay.
+**December 1, 2026:** a [new upstream reference comparison](07-upstream-reference/REPORT.md) reproduced the historical portable CPU pilot but failed the parity gate against Paradigma’s Transformers code on Mac CPU. It uses public weights and new captures, not restored Core ML artifacts.
 
-For the current conclusion, start with the [CPU promotion decision](05g-integration/decision.json), the [practical CPU comparison](05-practical/REPORT.md), the [failed full GPU screen](06b-full-gpu/REPORT.md), and the [latest GPU localization](06g-gpu-residual/REPORT.md). Original NVIDIA parity, ANE, GPU correctness, actual GPU placement, and clean-machine installation remain unqualified.
+The [native attention shape screen](08-coreml-attention/REPORT.md#from-a-single-prompt-to-cached-decoding) matched 30/30 score hashes when Core ML handled all 48 attention calls and Transformers handled the rest. The [upstream schedule comparison](07-upstream-reference/REPORT.md#the-upstream-reference-depends-on-how-the-tokens-are-submitted) found incompatible full-prefix and cached targets at 35/49 tested endpoints, without using Core ML.
+
+Phases 01–06g are **recorded September 22–24, 2026 experiments**, imported on October 7. Paths in selected report copies are redacted; raw captures, logs, binary artifacts, and host-bound compiled identities remain in the local archive. Read [archive and integrity boundaries](../docs/archive.md) before checking historical hashes or attempting replay.
+
+For those results, start with the [CPU promotion decision](05g-integration/decision.json), the [practical CPU comparison](05-practical/REPORT.md), the [failed full GPU screen](06b-full-gpu/REPORT.md), and the [latest GPU localization](06g-gpu-residual/REPORT.md). Original NVIDIA parity, ANE, GPU correctness, actual GPU placement, and clean-machine Core ML installation remain unqualified.
 
 ## Investigation history
 

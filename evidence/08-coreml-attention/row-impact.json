@@ -1,0 +1,87 @@
+{
+  "case": "prompt0_s0",
+  "upstream_sha256": "01968f19db3ab921cade34c3f895bf07a33da14c0153a588de76cd4abde60242",
+  "upstream_top1": 151665,
+  "upstream_margin": 15.04189395904541,
+  "modes": {
+    "split": {
+      "elements": 151667,
+      "unequal": 125608,
+      "max_abs": 0.20914077758789062,
+      "sha256": "5f48cab170a6b51ac79fb0f8f6f0a84c5f21bf53b99419837437415c9e5450ad",
+      "calls": 48,
+      "top1": 151665,
+      "above_limit": 697,
+      "token_at_max": 3491,
+      "passed": false
+    },
+    "ordered_qk": {
+      "elements": 151667,
+      "unequal": 113355,
+      "max_abs": 0.14082932472229004,
+      "sha256": "cc688341ad863ec00b4e4dee862e5f705a28430d69ae32e1a401e2c891b3e304",
+      "calls": 48,
+      "top1": 151665,
+      "above_limit": 528,
+      "token_at_max": 1882,
+      "passed": false
+    },
+    "ordered_qk_pv": {
+      "elements": 151667,
+      "unequal": 151647,
+      "max_abs": 0.25131750106811523,
+      "sha256": "a89c6dcf1ffd8be31262c27de275c4afbbd14782bae5dcd3784fa66f8696e336",
+      "calls": 48,
+      "top1": 151665,
+      "above_limit": 4988,
+      "token_at_max": 576,
+      "passed": false
+    }
+  },
+  "first_attention_difference": {
+    "ordered_qk": {
+      "layer": 5,
+      "unequal": 1,
+      "bhqd": [
+        0,
+        9,
+        38,
+        82
+      ],
+      "upstream": -0.01458740234375,
+      "coreml": -0.0145263671875,
+      "rounded_weight_differences": 0,
+      "coreml_product": -0.03565216064453125,
+      "ref_product": -0.035655975341796875,
+      "coreml_reciprocal": 0.40826237201690674,
+      "ref_reciprocal": 0.40826237201690674,
+      "coreml_sum": 2.4494051933288574,
+      "ref_sum": 2.4494051933288574,
+      "source_order_sum_of_coreml_exps": 2.4494051933288574,
+      "substitute_ref_product": -0.01458740234375,
+      "substitute_ref_reciprocal": -0.0145263671875
+    },
+    "ordered_qk_pv": {
+      "layer": 0,
+      "unequal": 1,
+      "bhqd": [
+        0,
+        0,
+        23,
+        50
+      ],
+      "upstream": -7.65625,
+      "coreml": -7.6875,
+      "rounded_weight_differences": 0,
+      "coreml_product": -8.577055931091309,
+      "ref_product": -8.577055931091309,
+      "coreml_reciprocal": 0.8944648504257202,
+      "ref_reciprocal": 0.8944647312164307,
+      "coreml_sum": 1.1179869174957275,
+      "ref_sum": 1.117987036705017,
+      "source_order_sum_of_coreml_exps": 1.117987036705017,
+      "substitute_ref_product": -7.6875,
+      "substitute_ref_reciprocal": -7.65625
+    }
+  }
+}

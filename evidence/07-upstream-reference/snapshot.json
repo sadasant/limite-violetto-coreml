@@ -1,0 +1,17 @@
+{
+  "model": "paradigma-inc/limite-1b-violetto",
+  "revision": "190ee8d9c6777b7c5f8e7592cc00caf495a90ca7",
+  "sha256": {
+    "chat_template.jinja": "f6bd2b6bf08be63507e9da57900f5b4572be94605074eff65423da5374c48011",
+    "config.json": "d080b1f7a04a44c44cb0deb1d3fcb7ce99212fce5573f5e15b74b7f84b74463d",
+    "configuration_limite.py": "3c130754e6be9738540606b9f0c4f4bd1e5c4f4c936e4ecb2f4650b5d0ec1f0e",
+    "contract.py": "253d7511b4c89f74eb7f4919bf466a841844a4699079d148deb80f8e4ed61fe6",
+    "generation_config.json": "f512b06d847fbceacedadb3414fa9b99f7568c98ecbe3039841ff6cdb32d5bc5",
+    "model.safetensors": "9dc7e89e30acf473629f98ac3ade535fb05cc044fe7e399b78d0bc957283a5f5",
+    "modeling_limite.py": "478d09abf60029977c73a6c2047206cea4bc66dbd69bc64c7bafcb639dd639cf",
+    "registration.py": "2c9bbd09280a57b68064b5853ce6208c37d0342a299abfd149764aa481cad8ca",
+    "special_tokens_map.json": "6676f091c8bc4d1b50146427cfde92073402866b87b6e39223227931b70083e9",
+    "tokenizer.json": "296e081e2f5ecf9d87814aa9b0f4b12d670ed2b2e2be6c84e01a9466c953afb7",
+    "tokenizer_config.json": "7c9b02a0378ecebbf99549aea37259bc8183df58a70c3d3f564f8ea7d4144681"
+  }
+}

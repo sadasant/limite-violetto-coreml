@@ -1,0 +1,136 @@
+{
+  "case": "prompt0_s0",
+  "upstream_sha256": "01968f19db3ab921cade34c3f895bf07a33da14c0153a588de76cd4abde60242",
+  "upstream_top1": 151665,
+  "upstream_margin": 15.04189395904541,
+  "modes": {
+    "ordered_qk_pv": {
+      "elements": 151667,
+      "unequal": 151647,
+      "max_abs": 0.25131750106811523,
+      "sha256": "a89c6dcf1ffd8be31262c27de275c4afbbd14782bae5dcd3784fa66f8696e336",
+      "calls": 48,
+      "top1": 151665,
+      "above_limit": 4988,
+      "token_at_max": 576,
+      "passed": false
+    },
+    "ordered_qk_pv_sum": {
+      "elements": 151667,
+      "unequal": 148601,
+      "max_abs": 0.16933584213256836,
+      "sha256": "27e6b5c6702ef81decca068ab91b2ab527223fa196f27f4324df2c7d75fca7d9",
+      "calls": 48,
+      "top1": 151665,
+      "above_limit": 1386,
+      "token_at_max": 2477,
+      "passed": false
+    }
+  },
+  "first_attention_difference": {
+    "ordered_qk_pv": {
+      "layer": 0,
+      "unequal": 1,
+      "bhqd": [
+        0,
+        0,
+        23,
+        50
+      ],
+      "upstream": -7.65625,
+      "coreml": -7.6875,
+      "rounded_weight_differences": 0,
+      "coreml_product": -8.577055931091309,
+      "ref_product": -8.577055931091309,
+      "coreml_reciprocal": 0.8944648504257202,
+      "ref_reciprocal": 0.8944647312164307,
+      "coreml_sum": 1.1179869174957275,
+      "ref_sum": 1.117987036705017,
+      "source_order_sum_of_coreml_exps": 1.117987036705017,
+      "substitute_ref_product": -7.6875,
+      "substitute_ref_reciprocal": -7.65625
+    },
+    "ordered_qk_pv_sum": {
+      "layer": 9,
+      "unequal": 1,
+      "bhqd": [
+        0,
+        8,
+        11,
+        59
+      ],
+      "upstream": -7.59375,
+      "coreml": -7.5625,
+      "rounded_weight_differences": 0,
+      "coreml_product": -10.339200973510742,
+      "ref_product": -10.339200973510742,
+      "coreml_reciprocal": 0.732950747013092,
+      "ref_reciprocal": 0.7329508066177368,
+      "coreml_sum": 1.3643481731414795,
+      "ref_sum": 1.36434805393219,
+      "source_order_sum_of_coreml_exps": 1.3643481731414795,
+      "substitute_ref_product": -7.5625,
+      "substitute_ref_reciprocal": -7.59375,
+      "active_keys": 12,
+      "different_exponent_inputs": 0,
+      "differing_exponentials": [
+        {
+          "key": 0,
+          "centered": -5.819863319396973,
+          "coreml_exp": 0.002968010725453496,
+          "ref_exp": 0.0029680109582841396,
+          "substituted_sum": 1.3643481731414795
+        },
+        {
+          "key": 1,
+          "centered": -5.000257968902588,
+          "coreml_exp": 0.006736209150403738,
+          "ref_exp": 0.006736208684742451,
+          "substituted_sum": 1.3643481731414795
+        },
+        {
+          "key": 2,
+          "centered": -4.717031478881836,
+          "coreml_exp": 0.008941682986915112,
+          "ref_exp": 0.008941682055592537,
+          "substituted_sum": 1.3643481731414795
+        },
+        {
+          "key": 4,
+          "centered": -5.662592887878418,
+          "coreml_exp": 0.003473498858511448,
+          "ref_exp": 0.0034734986256808043,
+          "substituted_sum": 1.3643481731414795
+        },
+        {
+          "key": 6,
+          "centered": -5.020929336547852,
+          "coreml_exp": 0.0065983920358121395,
+          "ref_exp": 0.006598391104489565,
+          "substituted_sum": 1.3643481731414795
+        },
+        {
+          "key": 7,
+          "centered": -5.252781867980957,
+          "coreml_exp": 0.005232940893620253,
+          "ref_exp": 0.00523294135928154,
+          "substituted_sum": 1.3643481731414795
+        },
+        {
+          "key": 9,
+          "centered": -3.2764811515808105,
+          "coreml_exp": 0.0377608984708786,
+          "ref_exp": 0.0377608947455883,
+          "substituted_sum": 1.3643481731414795
+        },
+        {
+          "key": 10,
+          "centered": -1.2831859588623047,
+          "coreml_exp": 0.2771528959274292,
+          "ref_exp": 0.2771528661251068,
+          "substituted_sum": 1.36434805393219
+        }
+      ]
+    }
+  }
+}

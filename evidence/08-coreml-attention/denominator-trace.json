@@ -1,0 +1,39 @@
+{
+  "fixture_sha256": "2463ba52061aca7f8e2f37f55ba9223b985d9b864fccab15ec55e56d7e594e64",
+  "bhqd": [
+    0,
+    0,
+    23,
+    50
+  ],
+  "reference_output": -7.65625,
+  "reference_sum": 1.117987036705017,
+  "modes": {
+    "ordered_qk_pv": {
+      "target_output": -7.6875,
+      "target_sum": 1.1179869174957275,
+      "total_rows": 440,
+      "sums_different_from_ordered_inputs": 162,
+      "sums_different_from_torch": 187,
+      "layer0": {
+        "elements": 56320,
+        "unequal": 1,
+        "max_abs": 0.03125,
+        "sha256": "354d93de8ddc22678e7534619c8687b26f5a560f146b92bb74772bf4a449fd60"
+      }
+    },
+    "ordered_qk_pv_sum": {
+      "target_output": -7.65625,
+      "target_sum": 1.117987036705017,
+      "total_rows": 440,
+      "sums_different_from_ordered_inputs": 0,
+      "sums_different_from_torch": 79,
+      "layer0": {
+        "elements": 56320,
+        "unequal": 0,
+        "max_abs": 0.0,
+        "sha256": "8673b6ee94e0a598c3dbc8fe5c5cc1a55519fd9a8a4fc505996ff64d5d98aa1a"
+      }
+    }
+  }
+}
