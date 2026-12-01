@@ -18,6 +18,12 @@ Both Macs compiled all 100 Core ML programs (4.6 GiB compiled) without the histo
 
 On the first Mac only the one-token prefill passed in the [12-row full-model short screen](full-short-before-xsa.json). All nine [32-token pilot endpoints](p32-before-xsa.json) failed. The eighth cached update also failed the winner rule: upstream chose 3555 with margin 0.08814; Swift chose 22603. Compare within each host; native scores did not always have the same hash across the two virtual Macs.
 
+## Ordered post-attention correction passes the four-layer window test
+
+The post-attention projection subtracts a component along the current value vector (XSA). Computing that vector's L2 norm in four sequential lanes and its dot product with the pinned CPU sum order, rather than generic Core ML reductions, removed all 204 isolated output mismatches in layers 1–3 on the 128-token prefill. Layer 6 on the 44-token prompt was also exact in a direct replay on the first Mac. No output values, weights or acceptance limits were fitted to the examples.
+
+With only that correction, the connected four-layer pipeline passed [34/34 long-schedule comparisons](four-long.json) and reproduced the [12/12 short results](four-short.json) without a changed byte. This includes all 2,047 positions of a fresh prefill and its decode at 2,048. These hashes cover the fourth layer's output, **not** token scores or generated answers. To repeat the longer suite use `--series p32 p128 p512 p1023 p1026 p2047` in the reference command below. To replay isolated components at the original failure, pass `--series p128` to `scripts/validate_mac_v1_nonattention.py`; it feeds the same projection batches of at most 64 rows as Swift.
+
 ## Rebuild from public inputs
 
 On an arm64 Mac, create `$R/hf` and download `$R/upstream` with the [pinned environment and snapshot commands](../07-upstream-reference/REPORT.md#reproduce-on-an-arm64-mac). The builder additionally needs coremltools 9.0. Use a fresh output directory. Weights, packages, and host-compiled artifacts are not tracked in Git.

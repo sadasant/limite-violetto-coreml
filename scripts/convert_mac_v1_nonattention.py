@@ -14,6 +14,7 @@ from check_upstream_reference import PINS
 from coreml_port.graphs import Q
 from coreml_port.ordered_linear import linear as ordered_linear
 from coreml_port.ordered_norm import raw_norm
+from coreml_port.ordered_xsa import ordered_xsa_dot, ordered_xsa_normalize
 from portable.model import checkpoint_key
 
 
@@ -121,8 +122,8 @@ class AfterAttention(nn.Module):
         y = attention
         if self.xsa:
             y = y.reshape(1, -1, 2, 5, 128)
-            vn = F.normalize(v, dim=-1, eps=1e-4).unsqueeze(3)
-            credit = (y * vn).sum(-1, keepdim=True)
+            vn = ordered_xsa_normalize(v).unsqueeze(3)
+            credit = ordered_xsa_dot(y, vn)
             y = Q(y - Q(self.alpha * credit * vn)).reshape(1, -1, 10, 128)
         gate = Q(2 * Q(torch.sigmoid(Q(F.linear(attn_input[..., :128], self.ag)))))
         y = Q(y * gate.unsqueeze(-1)).reshape(1, -1, 1280)

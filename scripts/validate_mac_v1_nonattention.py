@@ -13,10 +13,19 @@ import torch
 import torch.nn.functional as F
 import transformers
 
-from check_upstream_reference import PINS, PROMPTS, ROOT, VALID_VOCAB, load_upstream
+from check_upstream_reference import PINS, ROOT, VALID_VOCAB, load_upstream
+from check_release_pipeline import suite
 
 
 def write_case(root, phase, component, inputs, outputs):
+    # Mirror the native projection batch width without partitioning upstream attention.
+    n = next(iter(inputs.values())).shape[1]
+    if n > 64:
+        for start in range(0, n, 64):
+            write_case(root, f'{phase}-{start}', component,
+                       {k: v[:, start:start+64] for k, v in inputs.items()},
+                       {k: v[:, start:start+64] for k, v in outputs.items()})
+        return
     path = root / phase / component
     path.mkdir(parents=True)
     spec = {}
@@ -30,7 +39,7 @@ def write_case(root, phase, component, inputs, outputs):
 
 
 @torch.inference_mode()
-def capture(snapshot, work, layers):
+def capture(snapshot, work, layers, series='prompt0'):
     torch.set_num_threads(4)
     if (torch.__version__, transformers.__version__) != ('2.11.0', '5.6.2'):
         raise ValueError('Capture requires the phase-07 Torch and Transformers versions')
@@ -89,7 +98,7 @@ def capture(snapshot, work, layers):
         y = original_sdpa(q, k, v, *args, **kwargs)
         if active is not None:
             t = q.shape[2]
-            assert active not in projected and k.shape[2] == v.shape[2] == (44 if phase == 'prefill' else 45)
+            assert active not in projected and k.shape[2] == v.shape[2] == len(chunks[0]) + (phase == 'decode')
             projected[active] = tuple(a[:, :, -t:, :].transpose(1, 2) for a in (q, k, v, y))
         return y
 
@@ -100,11 +109,10 @@ def capture(snapshot, work, layers):
             write_case(work, phase, f'after_attention_{len(model.model.layers) - 1:02d}',
                        final_after_inputs, dict(y=output))
 
-    prompt = json.loads(PROMPTS.read_text())['cases'][0]
-    ids = torch.tensor([prompt['input_ids']])
-    assert ids.shape == (1, 44)
+    chunks = dict(suite())[series]
+    ids = torch.tensor([chunks[0]])
     pins = json.loads(PINS.with_name('primary.json').read_text())['rows']
-    expected = next(r['upstream_sha256'] for r in pins if r['case'] == 'prompt0_s0')
+    expected = next(r['upstream_sha256'] for r in pins if r['case'] == series + '_s0')
     score_hashes = {}
     with ExitStack() as hooks:
         hooks.enter_context(patch.object(F, 'scaled_dot_product_attention', trace_sdpa))
@@ -121,8 +129,8 @@ def capture(snapshot, work, layers):
             if phase == 'prefill':
                 if score_hashes[phase] != expected:
                     raise ValueError('Prompt does not reproduce the phase-07 upstream CPU reference')
-                ids = row.logits[0, :, :VALID_VOCAB].argmax(-1).reshape(1, 1)
-    return dict(prompt=prompt['messages'], prefill_ids=prompt['input_ids'], decode_id=ids.item(),
+                ids = torch.tensor([chunks[1]])
+    return dict(series=series, prefill_ids=chunks[0], decode_id=ids.item(),
                 upstream_score_sha256=score_hashes, torch=torch.__version__, torch_revision=torch.version.git_version,
                 transformers=transformers.__version__, python=platform.python_version(), platform=platform.platform(),
                 torch_threads=torch.get_num_threads(), snapshot_revision=json.loads(PINS.read_text())['revision'])
@@ -163,6 +171,7 @@ def main():
     p.add_argument('packages', type=Path)
     p.add_argument('work', type=Path, help='new work directory for captures, compiled models and results.json')
     p.add_argument('components', nargs='*', help='optional named components; default checks layers 0–3, embedding and head')
+    p.add_argument('--series', choices=('prompt0','prompt1','prompt2','p32','p128','p512'), default='prompt0')
     args = p.parse_args()
     args.work, args.packages = args.work.resolve(), args.packages.resolve()
     args.work.mkdir(parents=True)
@@ -171,7 +180,7 @@ def main():
     layers = sorted({0} | {int(name.rsplit('_', 1)[1]) for name in components if '_attention_' in name})
     if any(i not in range(48) for i in layers):
         p.error('Expected a decoder layer index between 0 and 47')
-    report = dict(reference=capture(args.snapshot.resolve(), args.work, layers), compute_units='cpuOnly',
+    report = dict(reference=capture(args.snapshot.resolve(), args.work, layers, args.series), compute_units='cpuOnly',
                   scope='isolated; every input from pinned upstream, not from the previous Core ML component', rows={})
     replayer = args.work / 'replay'
     subprocess.run(['xcrun', 'swiftc', '-O', str(ROOT / 'scripts/validate_mac_v1_nonattention.swift'),
@@ -179,7 +188,8 @@ def main():
     for name in components:
         subprocess.run(['xcrun', 'coremlcompiler', 'compile', str(args.packages / f'{name}.mlpackage'),
                         str(args.work)], check=True)
-        cases = [args.work / phase / name for phase in ('prefill', 'decode')]
+        cases = [p / name for p in sorted(args.work.glob('prefill*')) if (p / name).is_dir()]
+        cases.append(args.work / 'decode' / name)
         subprocess.run([str(replayer.resolve()), str(args.work / f'{name}.mlmodelc'), *map(str, cases)], check=True)
         report['rows'][name] = {case.parent.name: compare_case(case) for case in cases}
         print(name, {phase: {k: (v['unequal'], v['max_abs']) for k, v in rows.items()}
