@@ -16,6 +16,11 @@ def suite():
         yield name, chunks
     for n, chunks in schedules():
         yield f'p{n}', chunks
+    # Same inputs through the first unequal generated ID, not a second prefill
+    # of the concatenated history. The 234th prediction is at index 233.
+    fixture = PINS.parent.parent/'09-generation-reference/greedy-primary.json'
+    quadratic = next(c for c in json.loads(fixture.read_text())['cases'] if c['case'] == 'prompt1')
+    yield 'quadratic233', [quadratic['prompt_ids']] + [[t] for t in quadratic['generated_ids'][:233]]
 
 
 def reference(args):
@@ -25,6 +30,8 @@ def reference(args):
     hashes = {r['case']: r['upstream_sha256'] for r in json.loads(PINS.with_name('primary.json').read_text())['rows']}
     bounds = PINS.parent.parent/'10-mac-pipeline/upstream-boundaries.json'
     hashes.update({r['case']:r['scores_sha256'] for r in json.loads(bounds.read_text())['rows']})
+    hashes['quadratic233_s0'] = hashes['prompt1_s0']
+    hashes['quadratic233_s233'] = '74abfb50ca57f5d9d19af3db5a990bd9799023cffea93b4f27f10b8a073a6080'
     args.directory.mkdir(exist_ok=False)
     series = [dict(name=name, chunks=chunks) for name, chunks in suite() if name in args.series]
     (args.directory/'inputs.json').write_text(json.dumps(series) + '\n')

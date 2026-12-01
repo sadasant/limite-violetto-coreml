@@ -18,10 +18,12 @@ KV = (1, 2, 44, 128)
 FIXTURE_HASH = '2463ba52061aca7f8e2f37f55ba9223b985d9b864fccab15ec55e56d7e594e64'
 
 
-def four_lane_dot(mb, q, k):
+def four_lane_dot(mb, q, k, *, keep_lanes=False):
     # BF16 inputs widened to FP32. Preserve the four partial sums and their
     # left-to-right final add in the pinned CPU no-downcast GEMM.
     blocks, tail = divmod(q.shape[-1], 4)
+    if keep_lanes and (not blocks or tail):
+        raise ValueError('Partial sums require whole groups of four')
     def split(x):
         if blocks + tail == 1:
             return [x]
@@ -44,6 +46,8 @@ def four_lane_dot(mb, q, k):
     for a, b in zip(q4[:blocks], k4[:blocks], strict=True):
         part = term(a, b)
         lanes = part if lanes is None else mb.add(x=lanes, y=part)
+    if keep_lanes:
+        return lanes
     a, b, c, d = mb.split(x=lanes, axis=-1, num_splits=4)
     for u, v in zip(q4[blocks:], k4[blocks:], strict=True):
         a = mb.add(x=a, y=term(u, v))

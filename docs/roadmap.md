@@ -4,12 +4,17 @@
 
 **v1 call contract:** submit the complete, unpadded prompt once, then decode one token per cached call, with at most 2,048 prompt and generated tokens combined. Compare scores with upstream running that same schedule: max absolute error ≤0.04 over all 151,667 valid tokens and matching top-1 when the reference margin exceeds 0.08. Stop greedy generation at the pinned upstream EOS (151643) or the token budget. [Upstream scores depend on the call schedule](../evidence/07-upstream-reference/REPORT.md#the-upstream-reference-depends-on-how-the-tokens-are-submitted); v1 does not promise invariant scores across arbitrary partitions. The historical validator is unchanged.
 
-Remaining deliverables:
+## Mac CPU v1 qualification
 
-1. A prompt/decode reference suite with explicit call schedules, tokenizer/template IDs, EOS and expected finished answers. Cover tiny inputs, eviction at the 1,025-key local span, global-attention layers and the 2,048-token capacity limit.
-2. A reusable attention graph for those schedules in an uninstrumented four-layer shard, then a complete CPU model reproducibly built from the public weight snapshot. Rerun score, cache, lifecycle and completed-generation checks on the **complete model**, without the Torch host. Fixed-shape diagnostic models are not the distribution.
-3. A Swift library, CLI and example that tokenize, load verified artifacts, maintain request state, stream output and stop at EOS or the documented limit without a Python runtime.
-4. A clean-machine replay on a second named Mac; a model/build manifest, licenses, checksums, measured startup/memory/decode performance and a statement of supported hardware and limitations. No GPU/ANE or NVIDIA parity claim.
+| Deliverable | Status |
+|---|---|
+| Frozen reference | [Three upstream completions](../evidence/09-generation-reference/REPORT.md) with every token ID, decoded text and EOS. [Window fixtures](../evidence/10-mac-pipeline/upstream-boundaries.json) cover local eviction, global attention and the 2,048-token limit. |
+| Reproducible full CPU model | [Public build instructions](setup.md#build-the-swift-cpu-candidate-from-public-inputs) for all 48 layers and 100 compiled programs. The builder checks upstream SHA-256 identities; the runtime verifies the local file manifest. Weights and binaries are not in Git. |
+| Python-free inference | [Swift library, CLI and client example](../README.md). Seven release tests passed on the primary Mac with a real model, including fresh state, interruption and budget checks. |
+| Named hardware evidence | [Virtual M4 Pro results](../evidence/10-mac-pipeline/REPORT.md): 46/46 uninstrumented short and window score vectors pass, with startup, throughput and memory measurements. These tests do not qualify GPU, ANE, original NVIDIA behavior, or other Apple hardware. |
+| Exact completed streams | **Blocked:** [three mathematically correct answers, two exact streams](../evidence/10-mac-pipeline/answers/results.json). The quadratic diverges after 233 matching IDs. Passing the bounded score suite is not a substitute for this check. |
+
+To qualify a correction, first reproduce the quadratic divergence on the identical token history and find the first arithmetic difference. Retest the corrected operation on real activations, then the uninstrumented 46-row suite, the model-enabled Swift tests and all three complete CLI outputs. Repeat the candidate from public inputs on a second named Mac. Do not change the frozen upstream answers or score limits to obtain a pass.
 
 ## Historical GPU investigation
 

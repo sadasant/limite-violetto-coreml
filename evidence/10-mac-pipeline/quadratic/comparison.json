@@ -1,0 +1,53 @@
+{
+  "score_rows": 234,
+  "traced_scores_equal": 234,
+  "max_abs": 0.38507556915283203,
+  "score_rows_exceeding_limit": 9,
+  "first_large": {
+    "step": 225,
+    "generated": 1124,
+    "expected": 1124,
+    "max_abs": 0.38507556915283203,
+    "above_limit": 4311
+  },
+  "stage_differing_steps": 9,
+  "first_stage": [
+    {
+      "step": 225,
+      "layer": 34,
+      "stage": "attention",
+      "index": 1,
+      "native": -13.125,
+      "upstream": -13.0625,
+      "unequal": 47457
+    }
+  ],
+  "last_stage": [
+    {
+      "step": 233,
+      "layer": 35,
+      "stage": "attention",
+      "index": 121,
+      "native": 0.0751953125,
+      "upstream": 0.07470703125,
+      "unequal": 43277
+    }
+  ],
+  "last_score": {
+    "step": 233,
+    "generated": 1969,
+    "expected": 1184,
+    "max_abs": 0.1463470458984375,
+    "above_limit": 105,
+    "native_sha256": "2faddec5fd76efdb772f871fe081ddc32cde5ba3144c1e4db2e37a01baddf5cc",
+    "upstream_sha256": "74abfb50ca57f5d9d19af3db5a990bd9799023cffea93b4f27f10b8a073a6080",
+    "native_pair": [
+      21.856060028076172,
+      21.874042510986328
+    ],
+    "upstream_pair": [
+      21.874042510986328,
+      21.874042510986328
+    ]
+  }
+}

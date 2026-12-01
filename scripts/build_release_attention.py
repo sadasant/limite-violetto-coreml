@@ -25,10 +25,14 @@ def convert(directory, rows):
         scores = mb.select(cond=visible, a=dots, b=-1e30)
         high = mb.maximum(x=mb.reduce_max(x=scores, axes=[-1], keep_dims=True), y=previous, name='peak')
         centered = mb.select(cond=visible, a=mb.sub(x=scores, y=high), b=-1e30)
-        weights, total = flash_weights(mb, centered)
-        vt = mb.transpose(x=mb.gather(x=v, axis=1, indices=heads), perm=[0, 1, 3, 2])
-        product = four_lane_dot(mb, round_weights(mb, weights), vt)
-        return high, mb.identity(x=total, name='denominator'), mb.identity(x=product, name='numerator')
+        main, tail = mb.split(x=centered, axis=-1, split_sizes=[512, 3])
+        weights, total = flash_weights(mb, main)
+        main_v, _ = mb.split(x=v, axis=2, split_sizes=[512, 3])
+        vt = mb.transpose(x=mb.gather(x=main_v, axis=1, indices=heads), perm=[0, 1, 3, 2])
+        lanes = four_lane_dot(mb, round_weights(mb, weights), vt, keep_lanes=True)
+        # Torch uses platform scalar expf on the tail. Swift completes lane 0
+        # with those weights before folding the four numerator lanes.
+        return high, mb.identity(x=total, name='denominator'), mb.identity(x=lanes, name='lanes'), mb.identity(x=tail, name='tail')
 
     package = directory / f'attention{rows}.mlpackage'
     ct.convert(graph, convert_to='mlprogram', minimum_deployment_target=ct.target.macOS15,

@@ -59,6 +59,11 @@ final class TiledAttention {
         MLFeatureValue(shapedArray: MLShapedArray<Float32>(scalars: data, shape: shape))
     }
 
+    private func bf16(_ x: Float) -> Float {
+        let bits = x.bitPattern
+        return Float(bitPattern: (bits &+ 0x7fff &+ ((bits >> 16) & 1)) & 0xffff0000)
+    }
+
     enum Failure: Error { case invalidDimensions, invalidOutput }
 
     func callAsFunction(q: [Float], k: [Float], v: [Float], positions: [Int], local: Bool) throws -> [Float] {
@@ -117,13 +122,22 @@ final class TiledAttention {
                     return MLShapedArray<Float32>(a).scalars
                 }
                 let high = try read("peak", peak.count), den = try read("denominator", sum.count)
-                let num = try read("numerator", product.count)
+                var lanes = try read("lanes", product.count * 4)
+                let tail = try read("tail", peak.count * 3), main = n / 4 * 4
                 for i in peak.indices {
+                    var total = den[i]
+                    for t in 0..<(n-main) {
+                        let e = expf(tail[3*i+t])
+                        total += e
+                        let weight = bf16(e), src = ((i/rows/5)*nk + start + main+t)*128
+                        for d in 0..<128 { lanes[(i*128+d)*4] += weight * v[src+d] }
+                    }
                     let factor = expf(peak[i] - high[i])
-                    sum[i] = den[i].addingProduct(sum[i], factor)
+                    sum[i] = total.addingProduct(sum[i], factor)
                     for j in 128*i..<128*(i+1) {
+                        let l = 4*j, num = ((lanes[l]+lanes[l+1])+lanes[l+2])+lanes[l+3]
                         // The source scales the old destination before the next GEMM.
-                        product[j] = product[j] * factor + num[j]
+                        product[j] = product[j] * factor + num
                     }
                 }
                 peak = high
@@ -134,8 +148,7 @@ final class TiledAttention {
                     guard sum[i] > 0 && sum[i].isFinite else { throw Failure.invalidOutput }
                     let inv = 1 / sum[i]
                     for j in 0..<128 {
-                        let bits = (product[i * 128 + j] * inv).bitPattern
-                        out[dst+j] = Float(bitPattern: (bits &+ 0x7fff &+ ((bits >> 16) & 1)) & 0xffff0000)
+                        out[dst+j] = bf16(product[i * 128 + j] * inv)
                     }
                 }
             }
