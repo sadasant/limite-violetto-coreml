@@ -8,6 +8,8 @@ A reproducible research record for running [Paradigma Limite 1B – Violetto](ht
 
 **Try the Mac CPU candidate.** All 48 layers can be [built from the public checkpoint](docs/setup.md#build-the-swift-cpu-candidate-from-public-inputs). Once built, the Swift library and CLI need neither Python nor network access. On a virtual Apple M4 Pro, the [full model passed all 46 score comparisons](evidence/10-mac-pipeline/REPORT.md) through the 2,048-token limit, with all 46 winners matching pinned Transformers. One 16-token CLI run measured 0.84 tokens/s after first text. This is a CPU correctness result, not an optimized GPU or Neural Engine implementation.
 
+**Not yet v1:** the [completed native answers](evidence/10-mac-pipeline/REPORT.md#completed-answers-three-correct-results-two-exact-streams) give 391, 5 and −7 or 7, all ending at EOS. Multiplication and integer roots match upstream token for token. The quadratic gives the right answer but diverges after 233 matching tokens and takes 879 tokens instead of 703.
+
 ```sh
 swift build -c release
 .build/release/violetto --max-new-tokens 2 "$R/candidate/model" 'Compute 17 * 23.'

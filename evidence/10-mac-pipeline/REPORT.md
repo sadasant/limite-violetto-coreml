@@ -6,6 +6,18 @@ On this 6-vCPU, 14-GiB virtual M4 Pro, one [standalone release CLI call](cli-16.
 
 The first four connected decoder layers pass the [12-row token-input test](four-short.json). On a clean Apple M4 Pro (Virtual), 6 vCPUs, 14 GiB, macOS 26.3.1 (25D2128), Xcode 26.1.1, the Swift process received only token IDs and the compiled weights. Every FP32 carrier for the fourth layer’s BF16 output matched upstream byte for byte. This includes all positions of three full chat prompts and their first decode, and fresh 1- and 7-token prefixes with cached updates. It is a shard test, not completed generation or full-model qualification.
 
+## Completed answers: three correct results, two exact streams
+
+On the same public-weight build, the standalone CLI generated all three answers to EOS 151643. Counts below include EOS. The [comparison](answers/results.json) uses the [pinned upstream fixture](../09-generation-reference/greedy-primary.json); each native JSON contains the actual generated IDs, streamed text, stop reason and timings. Correct arithmetic is distinct from exact generation.
+
+| Prompt | Native answer | Native / reference tokens | Matching prefix |
+|---|---|---:|---:|
+| [17 × 23](answers/prompt0.json) | 391 | 649 / 649 | 649, exact text |
+| [Sum of roots](answers/prompt1.json) | 5 | 879 / 703 | 233, different text |
+| [Integer solutions of x² = 49](answers/prompt2.json) | −7 and 7 | 389 / 389 | 389, exact text |
+
+At zero-based generated index 233 in the quadratic, native chose ID 1969 and upstream chose ID 1184. This fails the exact-stream gate even though both runs finish and give 5. It is not evidence of a tokenizer or EOS failure. Repeat using `scripts/check_release_answers.py` as in the [setup guide](../../docs/setup.md#build-the-swift-cpu-candidate-from-public-inputs); its exit status is nonzero when any complete stream differs.
+
 ## Attention across the local window and capacity
 
 The same two Core ML packages serve all query and key lengths: one query row for decode, 16 for prefill, with 512-key tiles. Three extra physical slots preserve the scalar remainder instead of padding it into the vector exponential. The Swift runtime applies causal/local masks, carries the running maximum, rescaled product and denominator between tiles, and rounds the final result to BF16. Only the large row-wise projections are batched in groups of up to 64 positions; a whole user prompt is still **one** attention prefill, not several cached calls.
