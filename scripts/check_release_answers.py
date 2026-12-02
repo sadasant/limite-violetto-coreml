@@ -15,6 +15,9 @@ if __name__ == '__main__':
     args = p.parse_args()
     fixture = Path(__file__).resolve().parents[1] / 'evidence/09-generation-reference/greedy-primary.json'
     ref = json.loads(fixture.read_text())
+    missing = set(args.cases) - {case['case'] for case in ref['cases']}
+    if missing:
+        p.error('Missing requested reference cases: ' + ', '.join(sorted(missing)))
     args.output.mkdir(exist_ok=False)
     rows = []
     for case in ref['cases']:

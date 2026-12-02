@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 import numpy as np
 from check_release_boundaries import schedules
@@ -55,7 +56,11 @@ def reference(args):
 
 def compare(args):
     rows = []
-    for s in json.loads((args.directory/'inputs.json').read_text()):
+    series = json.loads((args.directory/'inputs.json').read_text())
+    errors = [] if series else ['No series in inputs.json']
+    for s in series:
+        if not s['chunks']:
+            errors.append(f"Series {s['name']} has no chunks")
         for i, chunk in enumerate(s['chunks']):
             name = f'{s["name"]}_s{i}'
             actual = np.fromfile(args.native/name, dtype='<f4')
@@ -77,11 +82,17 @@ def compare(args):
                 row.update(top1=top, upstream_top1=ref, margin=margin, above_limit=int(np.sum(delta>.04)),
                            passed=row['max_abs'] <= .04 and (margin <= .08 or top == ref))
             rows.append(row)
+    passed = not errors and all(r['passed'] for r in rows)
+    report = dict(layers=args.layers, passed=passed, rows=rows)
+    if errors:
+        report['errors'] = errors
+        print(*errors, sep='\n', file=sys.stderr)
     with args.report.open('x') as f:
-        json.dump(dict(layers=args.layers, passed=all(r['passed'] for r in rows), rows=rows), f, indent=2, allow_nan=False)
+        json.dump(report, f, indent=2, allow_nan=False)
         f.write('\n')
-    print(f"{sum(r['passed'] for r in rows)}/{len(rows)} passed")
-    return all(r['passed'] for r in rows)
+    if rows:
+        print(f"{sum(r['passed'] for r in rows)}/{len(rows)} score vectors passed")
+    return passed
 
 
 if __name__ == '__main__':
