@@ -8,29 +8,45 @@ Build [Paradigma Limite 1B – Violetto](https://huggingface.co/paradigma-inc/li
 
 The project's original code and documentation are licensed under [Apache-2.0](LICENSE). Model assets and third-party code retain their [upstream licenses and attribution](LICENSE.md).
 
-**Try it:** [build all 48 layers](docs/setup.md#build-the-swift-cpu-candidate-from-public-inputs), then run the CLI below with the setup guide’s `$R`. Omit `--max-new-tokens` for a complete answer within the 2,048-token combined budget. A 16-token run measured 0.84 tokens/s after first text. This is a correctness-first CPU port, not an optimized GPU or Neural Engine implementation.
+## From clone to your first answer
+
+On an Apple Silicon Mac with Xcode and `uv`, clone the source:
 
 ```sh
-swift build -c release
-.build/release/violetto --max-new-tokens 2 "$R/candidate/model" 'Compute 17 * 23.'
+git clone https://github.com/idolum-ai/limite-violetto-coreml.git
+cd limite-violetto-coreml
 ```
 
-For a SwiftPM client, depend on `ViolettoCoreML`. Each `generate` call starts a fresh request; the callback receives decoded UTF-8 text, without the terminal EOS. The result includes the generated IDs (including EOS when emitted) and distinguishes `.eos` from `.length`. `modelDirectory` must point to the 48-layer builder's `model/` directory on the Mac; its manifest is checked before loading.
+Run the [one-time model build](docs/setup.md#build-the-swift-cpu-candidate-from-public-inputs) from that checkout. It downloads and verifies the pinned checkpoint, compiles the model, and builds the CLI. In the **same shell**, `$VIOLETTO_MODEL_DIRECTORY` now points to the directory containing `manifest.json`. No Python is needed for the rest of this guide.
 
-```swift
-import Foundation
-import ViolettoCoreML
+First, check that the CLI can load the model and stream two tokens:
 
-let model = try Violetto(modelDirectory: modelDirectory)
-let result = try model.generate("Compute 17 * 23.", maxNewTokens: 2) {
-    print($0, terminator: "")
-}
-print(result.stop)
+```sh
+.build/release/violetto --max-new-tokens 2 "$VIOLETTO_MODEL_DIRECTORY" 'Compute 17 * 23.'
 ```
 
-**December 1 release check:** the historical portable CPU runner reproduced 27/27 archived score vectors, but 0/30 vectors passed against Paradigma’s pinned Transformers implementation on Mac CPU. In a diagnostic run, substituting upstream’s CPU attention operation reproduced all 30 vectors byte for byte. The 674-token Core ML result remains a match to the historical reference only. See the [attention trace and reproduction commands](evidence/07-upstream-reference/REPORT.md).
+```text
+<think>We
+2 generated tokens; stop: length
+```
 
-**Earlier attention-only diagnostic:** replacing all 48 attention calls in Transformers reproduced all 30 upstream score vectors byte for byte through 520 tokens. The [shape screen](evidence/08-coreml-attention/REPORT.md#from-a-single-prompt-to-cached-decoding) records the passing and failing graphs. An [upstream-only test](evidence/07-upstream-reference/REPORT.md#the-upstream-reference-depends-on-how-the-tokens-are-submitted) shows why the Swift API submits one unpadded prompt and then one cached token at a time: the same input IDs need not give the same scores under different call schedules.
+`length` is expected here: two tokens show that inference works, not that the answer is finished. For the complete answer, omit the cap:
+
+```sh
+.build/release/violetto "$VIOLETTO_MODEL_DIRECTORY" 'Compute 17 * 23.'
+```
+
+The CLI streams text to stdout. Look for `\boxed{391}` at the end and `649 generated tokens; stop: eos` on stderr. [Generation took 948 seconds](evidence/12-mac-v1/answers/prompt0.json) on the primary M4 Pro; that is one measured run, not a speed guarantee. The combined prompt and generation limit is 2,048 tokens.
+
+## Use the model in a Swift package
+
+[FirstAnswer](Examples/FirstAnswer) is a standalone SwiftPM executable, not a target inside the library. Run it from the checkout root to get the same complete answer through the public Swift API:
+
+```sh
+swift run --package-path Examples/FirstAnswer -c release FirstAnswer "$VIOLETTO_MODEL_DIRECTORY"
+```
+
+To adapt it, copy its [Package.swift](Examples/FirstAnswer/Package.swift) and [main.swift](Examples/FirstAnswer/Sources/FirstAnswer/main.swift). Set the local dependency path in the manifest to your Violetto checkout. `Violetto(modelDirectory:)` verifies the compiled files before loading. Each `generate` call starts a fresh request; its callback receives decoded text without terminal EOS. The result contains the generated IDs (including EOS when emitted) and the stop reason.
 
 **Swift tokenizer:** the `ViolettoTokenizer` SwiftPM product encodes one user message with the release template and decodes streamed token IDs without Python. It does not run the model. On macOS, `swift test -c release` checks the three prompt ID arrays and streams all three [completed upstream answers](evidence/09-generation-reference/REPORT.md) back to the exact reference UTF-8 bytes.
 
@@ -46,6 +62,10 @@ var decoder = tokenizer.makeStreamDecoder()
 
 ## What the historical evidence supports
 
+The original portable runner passed 27/27 archived score checks but 0/30 against the [pinned Transformers reference](evidence/07-upstream-reference/REPORT.md). The 674-token results below use the historical reference, not the Swift v1 target.
+
+Even a correct final number can hide a regression: an earlier Swift build answered the quadratic with 5, but its generated IDs diverged after the first 233. [Tracing one attention weight](evidence/10-mac-pipeline/REPORT.md#a-scalar-attention-weight-changes-eight-predictions-before-the-token-changes) led to a scalar exponential correction. The [v1 runs](evidence/12-mac-v1/REPORT.md) then matched all 703 IDs on both Macs without changing the tolerance. The [attention screen](evidence/08-coreml-attention/REPORT.md#from-a-single-prompt-to-cached-decoding) and [call-schedule comparison](evidence/07-upstream-reference/REPORT.md#the-upstream-reference-depends-on-how-the-tokens-are-submitted) record the earlier experiments.
+
 | Path | Recorded result | Limits |
 |---|---|---|
 | Portable PyTorch CPU | Local full-prefix/cache checks pass; roughly 12–15 tokens/s in the earlier practical pilot | Original NVIDIA runtime parity is unavailable; MPS cache remains unqualified |
@@ -57,7 +77,7 @@ var decoder = tokenizer.makeStreamDecoder()
 
 The [CPU promotion decision](evidence/05g-integration/decision.json), [practical comparison](evidence/05-practical/REPORT.md), and [GPU residual report](evidence/06g-gpu-residual/REPORT.md) contain the supporting scope and caveats. Frozen acceptance criteria and historical failed attempts remain in the evidence export.
 
-## Start here
+## Reproduce the historical baselines
 
 For code and evidence review, only Python 3.12+ and Git are needed:
 
@@ -83,6 +103,7 @@ That explicit stop option adds tokenizer EOS 151643 to the published EOS 151645.
 
 | Location | Purpose |
 |---|---|
+| [`Sources/`](Sources/) and [`Examples/FirstAnswer/`](Examples/FirstAnswer/) | Swift v1 runtime, tokenizer, CLI, and standalone client |
 | [`portable/`](portable/) | Strict weight mapping, local-reference attention/cache behavior, generation CLI |
 | [`coreml_port/`](coreml_port/) | Core ML graphs, ordered arithmetic, runtime, identity checks, native guard sources |
 | [`experiments/`](experiments/) | Early component experiments and source qualification |

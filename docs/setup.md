@@ -4,11 +4,12 @@
 
 Use an Apple Silicon Mac with Xcode (including `xcrun coremlcompiler`) and `uv`. The measured environment is macOS 26.3.1 and Xcode 26.1.1; the Swift deployment target is not a qualification of every macOS 15+ host. Allow space for the 2.07 GB checkpoint, about 4.6 GiB each for the packages and compiled directory, and additional converter scratch space. The [v1 qualification report](../evidence/12-mac-v1/REPORT.md) includes the score replay commands, completed answers and independent Mac results. Build the Swift runtime and model directory from the same revision.
 
-Run from the repository root. This creates a fresh directory outside the checkout; keep its path. The two replacement wheel hashes are for CPython 3.12 on arm64 macOS and for platform-independent setuptools. All other hashes, including coremltools 9.0, come from the historical lock without changing it.
+Run from the root of the [cloned repository](../README.md#from-clone-to-your-first-answer). This creates a fresh build directory outside the checkout. Keep the model path printed at the end. The two replacement wheel hashes are for CPython 3.12 on arm64 macOS and for platform-independent setuptools. All other hashes, including coremltools 9.0, come from the historical lock without changing it.
 
 ```sh
 set -eu
-R=$(mktemp -d)
+mkdir -p "$HOME/violetto-builds"
+R=$(mktemp -d "$HOME/violetto-builds/build.XXXXXX")
 echo "Build directory: $R"
 xcrun --find coremlcompiler
 uv venv -p 3.12.9 "$R/hf"
@@ -28,10 +29,13 @@ snapshot_download(pins['model'], revision=pins['revision'], local_dir=sys.argv[1
 PY
 HF_HUB_OFFLINE=1 "$R/hf/bin/python" scripts/build_release_model.py "$R/upstream" "$R/candidate"
 swift build -c release
-.build/release/violetto --json --max-new-tokens 2 "$R/candidate/model" 'Compute 17 * 23.'
+export VIOLETTO_MODEL_DIRECTORY="$R/candidate/model"
+echo "Model directory: $VIOLETTO_MODEL_DIRECTORY"
 ```
 
-The builder checks every pinned snapshot digest before conversion. The CLI uses only the compiled `model/` directory and the macOS frameworks. To exercise request cancellation, fresh cache state, and the combined 2,048-token limit using that directory, run `VIOLETTO_MODEL_DIRECTORY="$R/candidate/model" swift test -c release`; without the environment variable the model-backed test skips. To compare all three completed greedy streams, run `"$R/hf/bin/python" scripts/check_release_answers.py .build/release/violetto "$R/candidate/model" "$R/answers"`. This launches the native CLI; Python compares its results and is not the inference runtime.
+Continue with the [two-token smoke check and complete answer](../README.md#from-clone-to-your-first-answer) or the [SwiftPM client](../README.md#use-the-model-in-a-swift-package). In a new shell, set `VIOLETTO_MODEL_DIRECTORY` to the printed model path. The builder checks every pinned snapshot digest before conversion; the CLI only needs `model/` and the macOS frameworks.
+
+With `VIOLETTO_MODEL_DIRECTORY` exported, `swift test -c release` exercises request cancellation, fresh cache state and the combined 2,048-token limit. Without it the model-backed test skips. To compare all three completed greedy streams, run `"$R/hf/bin/python" scripts/check_release_answers.py .build/release/violetto "$VIOLETTO_MODEL_DIRECTORY" "$R/answers"` with a new output directory. This launches the native CLI; Python compares its results and is not the inference runtime.
 
 ## Review without model execution
 
@@ -94,7 +98,7 @@ PYTHONDONTWRITEBYTECODE=1 \
 
 The compiled identity script has its own executable harness and must be run separately; pytest alone does not execute its `run()` function. The upstream contract tests stub attention and establish package/API behavior, not model fidelity. CLI help probes import the numerical libraries but do not load model packages.
 
-## Core ML execution requires the local archive
+## Historical Core ML execution requires the local archive
 
 First restore the required raw artifacts and unmodified identity manifests as described in [archive.md](archive.md). Both source packages and compiled caches are required. Compiled identities bind the environment, absolute installed-file paths, and binaries: copying a cache to another checkout can invalidate it. Preserve the original working archive for recorded-cache execution; a new environment requires fresh manifests and qualification, not bypassed identity checks.
 
