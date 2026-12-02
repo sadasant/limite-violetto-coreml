@@ -1,6 +1,8 @@
 # License scope
 
-This import preserves existing upstream licenses and attribution. It does not assign a new blanket license or claim ownership of third-party material. No additional project-wide license grant for original research glue or reports is introduced by this cleanup; the owner can choose that policy separately.
+This project's original contributions, including its Swift library, CLI, conversion and validation tooling, tests, documentation, and research reports, are licensed under the [Apache License, Version 2.0](LICENSE).
+
+This grant covers only the project's own contributions. It does not relicense model weights, imported sources, or third-party portions of adapted code. Their existing terms and attribution continue to apply. See [NOTICE.md](NOTICE.md) for the adaptations and their sources.
 
 | Material | Retained license / basis |
 |---|---|
@@ -8,6 +10,7 @@ This import preserves existing upstream licenses and attribution. It does not as
 | Violetto model assets and excluded weights | Apache-2.0 declared by the [pinned model card](sources/model/README.md); no separate model LICENSE file was provided in that snapshot |
 | Paradigma value-model snapshot | Apache-2.0 declared by its [pinned model card](sources/value-model/README.md); this includes the backbone reused by the portable implementation |
 | PyTorch source excerpts | [Retained PyTorch license](sources/torch-2.7-linear/LICENSE), including component terms; the adapted GGML reduction notice is reproduced in [coreml_port/NOTICE.md](coreml_port/NOTICE.md) |
+| Arm exponential algorithm adapted in the CPU attention converter | [Retained MIT notice](evidence/08-coreml-attention/NOTICE.md) |
 | SLEEF source excerpts | [Boost Software License 1.0](sources/sleef-pinned/LICENSE.txt) |
 | Apple coremltools 9.0 bridge excerpts | [Retained BSD-3-Clause license](sources/coremltools-9.0-bridge/LICENSE.txt) |
 

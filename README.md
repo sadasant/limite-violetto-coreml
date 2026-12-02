@@ -4,7 +4,9 @@ Build [Paradigma Limite 1B – Violetto](https://huggingface.co/paradigma-inc/li
 
 **CPU v1 passed on two independently provisioned virtual M4 Pro Macs.** Both reproduced the three complete Transformers answers token for token, including EOS: 391 (649 tokens), 5 (703), and −7 or 7 (389). The primary passed all 46 short/window score comparisons through 2,048 tokens and all 234 quadratic replay calls. Both passed seven model-enabled Swift tests. [Qualification results, timings and raw answers](evidence/12-mac-v1/REPORT.md).
 
-[Setup and reproduction](docs/setup.md) · [Evidence](evidence/README.md) · [Research roadmap](docs/roadmap.md) · [Archive and integrity](docs/archive.md) · [Licenses and attribution](LICENSE.md)
+[Setup and reproduction](docs/setup.md) · [Evidence](evidence/README.md) · [Research roadmap](docs/roadmap.md) · [Archive and integrity](docs/archive.md)
+
+The project's original code and documentation are licensed under [Apache-2.0](LICENSE). Model assets and third-party code retain their [upstream licenses and attribution](LICENSE.md).
 
 **Try it:** [build all 48 layers](docs/setup.md#build-the-swift-cpu-candidate-from-public-inputs), then run the CLI below with the setup guide’s `$R`. Omit `--max-new-tokens` for a complete answer within the 2,048-token combined budget. A 16-token run measured 0.84 tokens/s after first text. This is a correctness-first CPU port, not an optimized GPU or Neural Engine implementation.
 
