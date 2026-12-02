@@ -1,8 +1,10 @@
 # Violetto for Core ML
 
-Build [Paradigma Limite 1B – Violetto](https://huggingface.co/paradigma-inc/limite-1b-violetto) from pinned public weights and run it on Mac CPU with a Swift library or CLI. Python is needed for conversion, not inference. The compiled model directory is about 4.96 GB; no model download or network connection is needed at inference time.
+Run [Violetto](https://huggingface.co/paradigma-inc/limite-1b-violetto), Paradigma’s 1B math reasoning model, locally on Apple Silicon with Core ML. Includes a reproducible CPU model build, a Swift library, and a CLI. No Python at inference time.
 
-**CPU v1 passed on two independently provisioned virtual M4 Pro Macs.** Both reproduced the three complete Transformers answers token for token, including EOS: 391 (649 tokens), 5 (703), and −7 or 7 (389). The primary passed all 46 short/window score comparisons through 2,048 tokens and all 234 quadratic replay calls. Both passed seven model-enabled Swift tests. [Qualification results, timings and raw answers](evidence/12-mac-v1/REPORT.md).
+**[Start here: build the model and ask `Compute 17 * 23.` → `391`.](#from-clone-to-your-first-answer)**
+
+On two independently provisioned virtual M4 Pro Macs, the CPU port reproduced [three complete Transformers answers](evidence/12-mac-v1/REPORT.md) token for token.
 
 [Setup and reproduction](docs/setup.md) · [Evidence](evidence/README.md) · [Research roadmap](docs/roadmap.md) · [Archive and integrity](docs/archive.md)
 
@@ -13,11 +15,11 @@ The project's original code and documentation are licensed under [Apache-2.0](LI
 On an Apple Silicon Mac with Xcode and `uv`, clone the source:
 
 ```sh
-git clone https://github.com/idolum-ai/limite-violetto-coreml.git
+git clone https://github.com/sadasant/limite-violetto-coreml.git
 cd limite-violetto-coreml
 ```
 
-Run the [one-time model build](docs/setup.md#build-the-swift-cpu-candidate-from-public-inputs) from that checkout. It downloads and verifies the pinned checkpoint, compiles the model, and builds the CLI. In the **same shell**, `$VIOLETTO_MODEL_DIRECTORY` now points to the directory containing `manifest.json`. No Python is needed for the rest of this guide.
+Run the [one-time model build](docs/setup.md#build-the-swift-cpu-candidate-from-public-inputs) from that checkout. It downloads and verifies the pinned checkpoint, compiles the model, and builds the CLI. In the **same shell**, `$VIOLETTO_MODEL_DIRECTORY` now points to the compiled model directory (about 4.96 GB) containing `manifest.json`. No Python or network connection is needed for the rest of this guide.
 
 First, check that the CLI can load the model and stream two tokens:
 
@@ -59,6 +61,10 @@ let promptIDs = tokenizer.encodeUserPrompt("Compute 17 * 23.")  // 44 tokens
 var decoder = tokenizer.makeStreamDecoder()
 // For each generated ID: try decoder.append(id); after the last ID: decoder.finish().
 ```
+
+## Mac CPU v1 qualification
+
+Both M4 Pro Macs generated the reference answers through EOS: 391 (649 tokens), 5 (703), and −7 or 7 (389). The primary Mac passed all 46 short and window score comparisons through 2,048 tokens and all 234 quadratic replay calls. Both passed seven model-enabled Swift tests. See the [qualification results, timings and raw answers](evidence/12-mac-v1/REPORT.md).
 
 ## What the historical evidence supports
 
