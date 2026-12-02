@@ -41,6 +41,8 @@ With `VIOLETTO_MODEL_DIRECTORY` exported, `swift test -c release` exercises requ
 
 Run `python3 scripts/verify_repository.py` from the repository root. This checks imported file identities, Python syntax, and JSON parseability without importing Torch, reading weights, loading Core ML, or accessing the network.
 
+The [weight-free workflow](../.github/workflows/checks.yml) runs on pull requests and pushes to `main`. On Linux it also audits the Git index and tests the publication scanner and release validators. To run the validator regressions locally: `uv run --no-project --with numpy==2.2.6 python scripts/test_release_validation.py -v`. On macOS, CI builds the release CLI and standalone client and runs the Swift tests without `VIOLETTO_MODEL_DIRECTORY`. A green build does **not** qualify a chip for inference: use the [model-backed score and answer checks](../evidence/12-mac-v1/REPORT.md#reproduce-from-the-public-weights) for that.
+
 The historical reports are a curated export. Read [archive.md](archive.md) before using old hashes, identity files, or commands as executable inputs.
 
 ## Pinned numerical environment

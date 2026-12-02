@@ -1,0 +1,44 @@
+name: Weight-free checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  repository:
+    name: Repository integrity and release validators
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/verify_repository.py
+      - run: python3 scripts/audit_git_index.py
+      - run: python3 scripts/test_publication_audit.py
+      - name: Exercise the release validators with synthetic inputs
+        run: |
+          python3 -m venv "$RUNNER_TEMP/checks"
+          "$RUNNER_TEMP/checks/bin/pip" install 'numpy==2.2.6'
+          "$RUNNER_TEMP/checks/bin/python" scripts/test_release_validation.py -v
+
+  swift:
+    name: Swift release build and tests (no model)
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Identify the build host
+        run: |
+          sysctl -n machdep.cpu.brand_string
+          sw_vers
+          xcodebuild -version
+      - run: swift build -c release
+      - run: swift test -c release
+      - run: swift build --package-path Examples/FirstAnswer -c release
