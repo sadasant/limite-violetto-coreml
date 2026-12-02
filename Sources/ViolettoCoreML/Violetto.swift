@@ -29,13 +29,14 @@ public final class Violetto {
         // This is the local builder's integrity manifest, not a signature. Hash
         // every model file before opening any compiled model. Ignore Finder metadata.
         let keys: [URLResourceKey] = [.isRegularFileKey,.isSymbolicLinkKey]
-        guard let files = FileManager.default.enumerator(at: root, includingPropertiesForKeys: keys) else { throw Failure.invalidManifest }
+        guard let files = FileManager.default.enumerator(at: root, includingPropertiesForKeys: keys,
+                                                         options: .producesRelativePathURLs) else { throw Failure.invalidManifest }
         var seen = Set<String>()
         for case let url as URL in files {
             let kind = try url.resourceValues(forKeys: Set(keys))
             guard kind.isSymbolicLink != true else { throw Failure.invalidManifest }
             if kind.isRegularFile != true || url.lastPathComponent == ".DS_Store" { continue }
-            let name = url.pathComponents.dropFirst(root.pathComponents.count).joined(separator: "/")
+            let name = url.relativePath
             if name == "manifest.json" { continue }
             guard let expected = m.sha256[name] else { throw Failure.corruptFile(name) }
             let f = try FileHandle(forReadingFrom: url)

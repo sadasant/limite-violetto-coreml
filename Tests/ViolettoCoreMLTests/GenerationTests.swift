@@ -3,6 +3,22 @@ import ViolettoCoreML
 import XCTest
 
 final class GenerationTests: XCTestCase {
+    func testReportsCorruptFileRelativeToModelUnderVar() throws {
+        // macOS exposes /var via /private/var. Both spellings must use the same manifest keys.
+        let root = URL(fileURLWithPath: "/var/tmp", isDirectory: true).appendingPathComponent(UUID().uuidString)
+        let files = FileManager.default
+        try files.createDirectory(at: root, withIntermediateDirectories: false)
+        defer { try? files.removeItem(at: root) }
+        let repo = URL(fileURLWithPath: #filePath)
+            .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        try files.copyItem(at: repo.appendingPathComponent("evidence/12-mac-v1/second-mac/build-manifest.json"),
+                           to: root.appendingPathComponent("manifest.json"))
+        try Data([0]).write(to: root.appendingPathComponent("rope.f32"))
+        XCTAssertThrowsError(try Violetto(modelDirectory: root)) { error in
+            guard case Violetto.Failure.corruptFile("rope.f32") = error else { return XCTFail("\(error)") }
+        }
+    }
+
     func testBudgetsAndFreshRequestAfterInterruptedStream() throws {
         guard let path = ProcessInfo.processInfo.environment["VIOLETTO_MODEL_DIRECTORY"] else {
             throw XCTSkip("Set VIOLETTO_MODEL_DIRECTORY to a locally built 48-layer model")
