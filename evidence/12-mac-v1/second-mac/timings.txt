@@ -1,0 +1,24 @@
+swift-build.log
+5.09 real         4.56 user         0.51 sys
+
+replay-build.log
+1.77 real         1.65 user         0.14 sys
+
+model-build.log
+296.06 real       283.17 user        11.97 sys
+
+reference.log
+4.32 real         8.66 user         0.87 sys
+
+replay.log
+63.39 real        88.08 user        13.92 sys
+
+compare.log
+0.07 real         0.05 user         0.01 sys
+
+swift-test.log
+58.68 real        71.40 user        11.39 sys
+
+answers.log
+2541.70 real      2540.59 user       201.70 sys
+

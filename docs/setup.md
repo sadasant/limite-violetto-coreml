@@ -2,7 +2,7 @@
 
 ## Build the Swift CPU candidate from public inputs
 
-Use an Apple Silicon Mac with Xcode (including `xcrun coremlcompiler`) and `uv`. The measured environment is macOS 26.3.1 and Xcode 26.1.1; the Swift deployment target is not a qualification of every macOS 15+ host. Allow space for the 2.07 GB checkpoint, about 4.6 GiB each for the packages and compiled directory, and additional converter scratch space. The [current score evidence](../evidence/10-mac-pipeline/REPORT.md) determines whether a build is qualified; a successful conversion does not.
+Use an Apple Silicon Mac with Xcode (including `xcrun coremlcompiler`) and `uv`. The measured environment is macOS 26.3.1 and Xcode 26.1.1; the Swift deployment target is not a qualification of every macOS 15+ host. Allow space for the 2.07 GB checkpoint, about 4.6 GiB each for the packages and compiled directory, and additional converter scratch space. The [v1 qualification report](../evidence/12-mac-v1/REPORT.md) includes the score replay commands, completed answers and independent Mac results. Build the Swift runtime and model directory from the same revision.
 
 Run from the repository root. This creates a fresh directory outside the checkout; keep its path. The two replacement wheel hashes are for CPython 3.12 on arm64 macOS and for platform-independent setuptools. All other hashes, including coremltools 9.0, come from the historical lock without changing it.
 

@@ -10,11 +10,11 @@
 |---|---|
 | Frozen reference | [Three upstream completions](../evidence/09-generation-reference/REPORT.md) with every token ID, decoded text and EOS. [Window fixtures](../evidence/10-mac-pipeline/upstream-boundaries.json) cover local eviction, global attention and the 2,048-token limit. |
 | Reproducible full CPU model | [Public build instructions](setup.md#build-the-swift-cpu-candidate-from-public-inputs) for all 48 layers and 100 compiled programs. The builder checks upstream SHA-256 identities; the runtime verifies the local file manifest. Weights and binaries are not in Git. |
-| Python-free inference | [Swift library, CLI and client example](../README.md). Seven release tests passed on the primary Mac with a real model, including fresh state, interruption and budget checks. |
-| Named hardware evidence | [Virtual M4 Pro results](../evidence/10-mac-pipeline/REPORT.md): 46/46 uninstrumented short and window score vectors pass, with startup, throughput and memory measurements. These tests do not qualify GPU, ANE, original NVIDIA behavior, or other Apple hardware. |
-| Exact completed streams | The [scalar-tail correction](../evidence/12-mac-v1/REPORT.md) restores the exact 703-token quadratic on the primary Mac. The [previous model](../evidence/10-mac-pipeline/answers/results.json) diverged after 233 matching IDs. |
+| Python-free inference | [Swift library, CLI and client example](../README.md). Seven release tests passed on each Mac with a real model, including fresh state, interruption and budget checks. |
+| Named hardware evidence | [Two independent virtual M4 Pro builds](../evidence/12-mac-v1/REPORT.md). The primary passed 46/46 short and window comparisons plus 234/234 quadratic replay calls; the second passed its six short calls. Startup, throughput and memory are recorded. |
+| Exact completed streams | [Three of three on both Macs](../evidence/12-mac-v1/REPORT.md): 649, 703 and 389 generated IDs, exact decoded text and EOS. |
 
-For the corrected candidate, require a passing 234-row quadratic replay, the uninstrumented 46-row suite, the model-enabled Swift tests and all three complete CLI outputs. Repeat the build from public inputs, short scores, lifecycle tests and complete answers on a second named Mac. Do not change the frozen upstream answers or score limits to obtain a pass.
+The approved CPU v1 checks are complete. For a future numerical change, repeat the same score, lifecycle and completion checks without replacing the frozen upstream answers or widening the tolerances. Other chips, GPU/ANE execution, production throughput and original NVIDIA behavior remain outside this qualification.
 
 ## Historical GPU investigation
 

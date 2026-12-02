@@ -1,6 +1,6 @@
 # Evidence index
 
-**Current Swift CPU candidate:** the [complete native pipeline](10-mac-pipeline/REPORT.md) passed 46/46 same-schedule score checks through capacity on a virtual M4 Pro. The [first independent clean rebuild](11-second-mac/REPORT.md) records the failing predecessor, not a pass for the corrected model.
+**Qualified Swift CPU v1:** the [two-Mac qualification](12-mac-v1/REPORT.md) records exact completed answers on both machines, lifecycle tests, scores through 2,048 tokens, build identities and performance. The [native pipeline investigation](10-mac-pipeline/REPORT.md) and [first independent clean rebuild](11-second-mac/REPORT.md) preserve earlier failures and the changes that fixed them.
 
 **December 1, 2026:** a [new upstream reference comparison](07-upstream-reference/REPORT.md) reproduced the historical portable CPU pilot but failed the parity gate against Paradigma’s Transformers code on Mac CPU. It uses public weights and new captures, not restored Core ML artifacts.
 

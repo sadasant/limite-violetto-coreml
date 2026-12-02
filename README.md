@@ -1,14 +1,12 @@
-# Violetto · Core ML research
+# Violetto for Core ML
 
-A reproducible research record for running [Paradigma Limite 1B – Violetto](https://huggingface.co/paradigma-inc/limite-1b-violetto) on Apple Silicon: a portable PyTorch reference, a sharded Core ML implementation, and the experiments explaining their numerical differences.
+Build [Paradigma Limite 1B – Violetto](https://huggingface.co/paradigma-inc/limite-1b-violetto) from pinned public weights and run it on Mac CPU with a Swift library or CLI. Python is needed for conversion, not inference. The compiled model directory is about 4.96 GB; no model download or network connection is needed at inference time.
 
-**Recorded CPU comparisons pass on the pinned local host. GPU correctness remains unqualified.** This repository preserves the September 22–24, 2026 investigation; the October 7 cleanup did not rerun inference or certify a clean installation.
+**CPU v1 passed on two independently provisioned virtual M4 Pro Macs.** Both reproduced the three complete Transformers answers token for token, including EOS: 391 (649 tokens), 5 (703), and −7 or 7 (389). The primary passed all 46 short/window score comparisons through 2,048 tokens and all 234 quadratic replay calls. Both passed seven model-enabled Swift tests. [Qualification results, timings and raw answers](evidence/12-mac-v1/REPORT.md).
 
 [Setup and reproduction](docs/setup.md) · [Evidence](evidence/README.md) · [Research roadmap](docs/roadmap.md) · [Archive and integrity](docs/archive.md) · [Licenses and attribution](LICENSE.md)
 
-**Try the Mac CPU candidate.** All 48 layers can be [built from the public checkpoint](docs/setup.md#build-the-swift-cpu-candidate-from-public-inputs). Once built, the Swift library and CLI need neither Python nor network access. On a virtual Apple M4 Pro, the [full model passed all 46 score comparisons](evidence/10-mac-pipeline/REPORT.md) through the 2,048-token limit, with all 46 winners matching pinned Transformers. One 16-token CLI run measured 0.84 tokens/s after first text. This is a CPU correctness result, not an optimized GPU or Neural Engine implementation.
-
-**v1 qualification in progress:** the [corrected quadratic completion](evidence/12-mac-v1/REPORT.md) matches all 703 upstream tokens, text and EOS. The [preceding build](evidence/10-mac-pipeline/REPORT.md#completed-answers-three-correct-results-two-exact-streams) got every final answer right but only two of three streams exactly right. Rebuild both the Swift executable and the model directory for the scalar attention correction.
+**Try it:** [build all 48 layers](docs/setup.md#build-the-swift-cpu-candidate-from-public-inputs), then run the CLI below with the setup guide’s `$R`. Omit `--max-new-tokens` for a complete answer within the 2,048-token combined budget. A 16-token run measured 0.84 tokens/s after first text. This is a correctness-first CPU port, not an optimized GPU or Neural Engine implementation.
 
 ```sh
 swift build -c release
@@ -44,7 +42,7 @@ var decoder = tokenizer.makeStreamDecoder()
 // For each generated ID: try decoder.append(id); after the last ID: decoder.finish().
 ```
 
-## What the evidence supports
+## What the historical evidence supports
 
 | Path | Recorded result | Limits |
 |---|---|---|
@@ -65,7 +63,7 @@ For code and evidence review, only Python 3.12+ and Git are needed:
 python3 scripts/verify_repository.py
 ```
 
-For the recorded numerical environment, use **Apple M4, 32 GiB, macOS 26.5.2, CPython 3.12.9, Torch 2.7.0, and coremltools 9.0**. The [setup guide](docs/setup.md) explains the hash-pinned environment, checkpoint retrieval, bounded tests, and the native guards required before Core ML execution.
+For the historical numerical environment, use **Apple M4, 32 GiB, macOS 26.5.2, CPython 3.12.9, Torch 2.7.0, and coremltools 9.0**. The [setup guide](docs/setup.md) separates this archive-dependent environment from the public v1 build.
 
 After installing the environment and verifying the checkpoint, the practical CPU entry point is:
 

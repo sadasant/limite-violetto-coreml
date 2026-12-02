@@ -1,0 +1,9 @@
+Test Case '-[ViolettoCoreMLTests.GenerationTests testBudgetsAndFreshRequestAfterInterruptedStream]' passed (50.484 seconds).
+Test Case '-[ViolettoTokenizerTests.ViolettoTokenizerTests testCompletedReferenceStreams]' passed (0.228 seconds).
+Test Case '-[ViolettoTokenizerTests.ViolettoTokenizerTests testPinnedUpstreamBatchAndStreamDecodeParity]' passed (0.003 seconds).
+Test Case '-[ViolettoTokenizerTests.ViolettoTokenizerTests testPinnedUpstreamChatParity]' passed (0.001 seconds).
+Test Case '-[ViolettoTokenizerTests.ViolettoTokenizerTests testRejectsIDsOutsideTheVocabulary]' passed (0.000 seconds).
+Test Case '-[ViolettoTokenizerTests.ViolettoTokenizerTests testStreamsOnlyCompleteScalarsAndFlushesIncompleteSuffix]' passed (0.000 seconds).
+Test Case '-[ViolettoTokenizerTests.ViolettoTokenizerTests testThreeFrozenChatPrompts]' passed (0.001 seconds).
+	 Executed 7 tests, with 0 failures (0 unexpected) in 50.717 (50.718) seconds
+	 Executed 7 tests, with 0 failures (0 unexpected) in 50.717 (50.719) seconds
